@@ -36,7 +36,12 @@ header.top nav .btn{padding:12px 20px;font-size:15px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
 .hero .pic{flex:1 1 400px;min-width:0;position:relative}
-.hero .pic .main{width:100%;border-radius:28px;background:#f4f2ec}
+.hero .pic .main{width:78%;border-radius:28px;background:#f4f2ec}
+.dancer{position:absolute;right:-3%;bottom:3%;width:33%;aspect-ratio:1;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dancer::before{content:"";position:absolute;left:24%;right:24%;bottom:2.5%;height:6%;border-radius:50%;background:rgba(80,60,80,.18);z-index:-1}
+.dz{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 100%;background-position:0% 0}
+.dz.base{background-image:url(demo/dancer.png)}
+.dz.tint{background-color:var(--pink);-webkit-mask-image:url(demo/dancer-mask.png);mask-image:url(demo/dancer-mask.png);-webkit-mask-size:800% 100%;mask-size:800% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:multiply}
 .hero .pic .mascot{position:absolute;right:3%;bottom:4%;width:27%}
 .daws{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
 .daws .kicker{text-align:center;padding-top:18px}
@@ -128,6 +133,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
     </div>
     <div class="pic">
       <img class="main" src="img/spoon-jelly.jpg" width="956" height="1200" alt="THE SPOON dipping into pink jelly">
+      <div class="dancer" id="dancer" role="img" aria-label="The MANYUKO mascot dancing"><div class="dz base" id="dzBase"></div><div class="dz tint" id="dzTint"></div></div>
     </div>
   </section>
   </main>
@@ -230,6 +236,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <footer><span>© 2026 MANYUKO · Tel Aviv</span><span>@manyuko.audio · <a href="mailto:hello@manyuko.com">hello@manyuko.com</a></span></footer>
 
 <script>
+// the mascot dances on the beat (120 BPM), and does a new move when you poke him
+(function(){
+  const b=document.getElementById("dzBase"), t=document.getElementById("dzTint"), d=document.getElementById("dancer");
+  let pose=0;
+  function move(){ let p; do{ p=Math.floor(Math.random()*8); }while(p===pose); pose=p;
+    const pos=(p*100/7).toFixed(4)+"% 0"; b.style.backgroundPosition=pos; t.style.webkitMaskPosition=pos; t.style.maskPosition=pos; }
+  d.addEventListener("click", move);
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(move, 500);
+})();
 // load the demo at the right size for this screen
 (function(){
   const f=document.getElementById("demoFrame");

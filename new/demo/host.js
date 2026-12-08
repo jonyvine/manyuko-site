@@ -48,7 +48,7 @@ const NATIVE = {
   },
 };
 window.__JUCE__ = {
-  initialisationData: { version: "0.5.6 · web", drawerOpen: MOBILE ? "0" : UI.drawerOpen, scale: 1 },
+  initialisationData: { version: "0.5.6 · web", drawerOpen: MOBILE ? "0" : "1", scale: 1 },
   backend: {
     addEventListener(name, f) { (handlers[name] = handlers[name] || []).push(f); return [name, f]; },
     removeEventListener() {},
