@@ -249,7 +249,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 (function(){
   const f=document.getElementById("demoFrame");
   const phone=window.matchMedia("(max-width: 700px)").matches;
-  f.src = phone ? "demo/index.html?mobile=1" : "demo/index.html";
+  f.src = phone ? "demo/index.html?mobile=1&v=056" : "demo/index.html?v=056";
   function size(){
     const w=f.clientWidth;
     if(phone){ const s=Math.max(0.3,(w-8)/640); f.style.height=Math.round(580*s+96)+"px"; }
