@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>THE SPOON by MANYUKO · Play your sidechain</title>
+<meta name="description" content="THE SPOON is a sidechain you play. Tap a key and your sound dips. No routing, no ratio, no threshold.">
+<style>
+@font-face{font-family:"Rubik";src:url("../fonts/Rubik-Variable.ttf") format("truetype");font-weight:300 900;font-display:swap}
+:root{--paper:#f4f2ec;--ink:#111;--soft:#4a4741;--mute:#6b675f;--line:#d9d5ca;--pink:#ff4f9a;--deep:#d9206f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+a{color:var(--ink)}a:hover{color:var(--deep)}
+img,video{max-width:100%;height:auto;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.display{font-family:Rubik,sans-serif;font-weight:900;letter-spacing:-.01em;margin:0}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:16px 28px;font-size:17px;text-align:center}
+.btn.pink{background:var(--pink);color:var(--ink)}.btn.pink:hover{background:#ff6aae;color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}.btn.dark:hover{color:#fff;background:#2a2825}
+.btn.line{border:2px solid var(--ink);padding:14px 24px;font-weight:600}
+.banner{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:10px 16px}
+.banner a{color:var(--pink)}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+header.top .logo img{height:clamp(64px,10vw,104px);width:auto}
+header.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:500;font-size:15px}
+header.top nav a{text-decoration:none}
+header.top nav .btn{padding:12px 20px;font-size:15px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:32px 0 64px}
+.hero .text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:clamp(44px,7vw,72px);line-height:.98}
+.hero h1 span{color:var(--deep)}
+.hero p.lead{font-size:clamp(18px,2vw,21px);margin:0;max-width:520px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
+.hero .pic{flex:1 1 400px;min-width:0;position:relative}
+.hero .pic .main{width:100%;border-radius:28px;background:#f4f2ec}
+.hero .pic .mascot{position:absolute;right:3%;bottom:4%;width:27%}
+.daws{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.daws .kicker{text-align:center;padding-top:18px}
+.daws .track{display:flex;gap:64px;width:max-content;padding:14px 32px 22px;font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,26px);color:#2a2825;white-space:nowrap;animation:slide 30s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.daws .track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:12px 32px}}
+section{scroll-margin-top:16px}
+.how{padding:88px 0 32px}
+.how h2{font-size:clamp(36px,5vw,52px);margin-bottom:36px}
+.cards{display:flex;flex-wrap:wrap;gap:20px}
+.card{flex:1 1 300px;min-width:0;background:#fff;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.card .big{font-family:Rubik,sans-serif;font-weight:900;font-size:clamp(34px,4vw,44px);color:var(--deep);line-height:1}
+.card b{font-size:19px}
+.card p{margin:0;color:var(--soft)}
+.try{padding:56px 0}
+.tour{display:flex;flex-wrap:wrap;align-items:center;gap:32px;margin-bottom:28px}
+.tour video{flex:1 1 520px;min-width:0;width:100%;border-radius:20px;background:#000}
+.tour .t{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.tour h2{font-size:clamp(32px,4vw,44px);line-height:1.05}
+.tour p{margin:0;color:var(--soft);font-size:17px}
+.demo-frame{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(17,17,17,.12)}
+.demo-frame iframe{display:block;width:100%;height:860px;border:0}
+.demo-note{font-size:14px;color:var(--mute);text-align:center;margin:12px 0 0}
+.only-phone{display:none}
+@media (max-width:700px){.only-phone{display:block}.only-desk{display:none}}
+.mixers{background:var(--ink);color:var(--paper);margin-top:40px}
+.mixers .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:88px;padding-bottom:88px}
+.mixers h2{flex:1 1 400px;font-size:clamp(40px,6vw,60px);line-height:1}
+.mixers h2 span{color:var(--pink)}
+.mixers p{flex:1 1 400px;margin:0;font-size:19px;line-height:1.6;color:#d9d5ca}
+.buy{padding:96px 0 40px}
+.buy h2{font-size:clamp(36px,5vw,52px);text-align:center;margin-bottom:36px}
+.offers{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.offer{flex:1 1 340px;max-width:460px;border-radius:26px;padding:34px;display:flex;flex-direction:column;gap:14px}
+.offer.main{background:#fff;border:3px solid var(--ink)}
+.offer.soon{background:#ebe7dd;border:2px dashed #8a857a}
+.offer .name{font-family:Rubik,sans-serif;font-weight:700;font-size:24px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.price .now{font-family:Rubik,sans-serif;font-weight:900;font-size:clamp(42px,6vw,56px)}
+.price s{font-size:20px;color:var(--mute)}
+.tag{background:var(--pink);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.offer .small{font-size:15px;color:var(--soft);line-height:1.75;margin:0}
+.notify{padding:24px 0 8px;text-align:center}
+.notify p{margin:6px 0 16px;color:var(--soft)}
+.about{padding:72px 0}
+.about .box{background:var(--ink);color:var(--paper);border-radius:32px;padding:clamp(24px,5vw,56px);display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,56px);align-items:center}
+.about img{flex:1 1 340px;min-width:0;max-width:460px;width:100%;border-radius:24px}
+.about .t{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.about .kicker{color:var(--pink)}
+.about h2{font-size:clamp(36px,5vw,48px);line-height:1.05}
+.about p{margin:0;font-size:19px;line-height:1.65;color:#d9d5ca}
+.about .mail{font-size:16px;color:#b8b3a7}.about .mail a{color:#fff}
+.faq{max-width:900px;margin:0 auto;padding:16px 24px 88px}
+.faq h2{font-size:clamp(32px,4vw,40px);margin-bottom:20px}
+details{background:#fff;border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:600;font-size:18px;cursor:pointer}
+details p{margin:12px 0 0;color:var(--soft)}
+.final{background:var(--pink)}
+.final .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;padding-top:72px;padding-bottom:72px}
+.final h2{font-size:clamp(34px,5vw,48px);line-height:1}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:32px 24px;max-width:1200px;margin:0 auto;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="banner">Now in beta · <a href="#notify">Join the list</a> and get the launch price first</div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#" aria-label="MANYUKO home"><img src="img/manyuko-wordmark.png" alt="MANYUKO" width="757" height="200"></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#about">About</a>
+      <a class="btn dark" href="#buy">Buy it now</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="text">
+      <p class="kicker">THE SPOON · audio plugin</p>
+      <h1 id="hero-h" class="display">Play your<br><span>sidechain.</span></h1>
+      <p class="lead">Tap a key and your sound dips. Short tap, short dip. Hold it, it stays down. No routing, no ratio, no threshold. Just play it.</p>
+      <div class="ctas">
+        <a class="btn pink" href="#buy">Buy it now · $29</a>
+        <a class="btn line" href="#try">Try it in your browser</a>
+      </div>
+      <div class="ticks"><span>✓ 14-day refund</span><span>✓ Free updates for all 1.x</span><span>✓ Mac · VST3 · AU · AAX</span></div>
+    </div>
+    <div class="pic">
+      <img class="main" src="img/spoon-jelly.jpg" width="956" height="1200" alt="THE SPOON dipping into pink jelly">
+    </div>
+  </section>
+  </main>
+</div>
+
+<section class="daws" aria-label="Works in your DAW">
+  <p class="kicker">Works in your DAW</p>
+  <div class="track" aria-hidden="true">
+    <span>Pro Tools</span><span>Ableton Live</span><span>Logic Pro</span><span>Cubase</span><span>FL Studio</span><span>Reaper</span><span>Bitwig</span><span>Studio One</span>
+    <span>Pro Tools</span><span>Ableton Live</span><span>Logic Pro</span><span>Cubase</span><span>FL Studio</span><span>Reaper</span><span>Bitwig</span><span>Studio One</span>
+  </div>
+  <p style="position:absolute;left:-9999px">Pro Tools, Ableton Live, Logic Pro, Cubase, FL Studio, Reaper, Bitwig, Studio One</p>
+</section>
+
+<div class="wrap">
+  <section class="how" id="how" aria-labelledby="how-h">
+    <h2 id="how-h" class="display">Tap. Dip. Done.</h2>
+    <div class="cards">
+      <div class="card"><div class="big">1 key</div><b>You play the dips</b><p>T, any key you choose, or a MIDI note. The sound ducks exactly when you want, locked to your grid.</p></div>
+      <div class="card"><div class="big">0 routing</div><b>Just drop it on a track</b><p>No key input, no compressor settings. How long? How deep? How soft? That's it.</p></div>
+      <div class="card"><div class="big">Whole song</div><b>It remembers what you played</b><p>Record taps, Auto-scoop and Speed blender moves along the song. Edit them anytime. Nothing to export.</p></div>
+    </div>
+  </section>
+
+  <section class="try" id="try" aria-labelledby="try-h">
+    <div class="tour">
+      <video src="../video/spoon-walkthrough.mp4" poster="../video/spoon-walkthrough.jpg" controls playsinline preload="none" width="1280" height="754"></video>
+      <div class="t">
+        <p class="kicker">New here?</p>
+        <h2 id="try-h" class="display">Watch the 2-minute tour.<br>Then try the real thing.</h2>
+        <p class="only-desk">The full plugin screen and sound engine run right here in your browser. Press play, tap T, hear it.</p>
+        <p class="only-phone">On a phone you get a taste: tap the jelly and hear it dip. Open manyuko.com on a computer for the full demo.</p>
+      </div>
+    </div>
+    <div class="demo-frame"><iframe id="demoFrame" src="about:blank" title="THE SPOON browser demo" allow="autoplay; midi" loading="lazy"></iframe></div>
+    <p class="demo-note">Headphones help.<span class="only-phone"> Silent mode on? Turn it off to hear it.</span></p>
+  </section>
+</div>
+
+<section class="mixers" aria-labelledby="mix-h">
+  <div class="wrap">
+    <h2 id="mix-h" class="display">For mixers too.<br><span>Spoon it.</span></h2>
+    <p>Duck the guitars only in the loudest chorus. Clear a gap for one snare hit. Let a pad breathe around the vocal. No compressor and key input for a moment that lasts one bar.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="buy" id="buy" aria-labelledby="buy-h">
+    <h2 id="buy-h" class="display">Get THE SPOON</h2>
+    <div class="offers">
+      <div class="offer main">
+        <div class="name">THE SPOON</div>
+        <div class="price"><span class="now">$29</span><s>$39</s><span class="tag">Launch price</span></div>
+        <p class="small">Mac · VST3, AU, AAX<br>2 computers per license<br>Free updates for all 1.x · 14-day refund</p>
+        <a class="btn pink" href="#notify">Buy it now</a>
+      </div>
+      <div class="offer soon">
+        <p class="kicker">Coming next</p>
+        <div class="name">The MANYUKO bundle</div>
+        <p class="small">THE SPOON plus the next MANYUKO tools, at a much better price together.</p>
+        <a class="btn line" href="#notify">Tell me when it's out</a>
+      </div>
+    </div>
+    <div class="notify" id="notify">
+      <p>Not out yet. Join the list and you'll get the launch price before anyone else. One email at launch, no spam.</p>
+      <a class="btn dark" href="https://manyuko.moonbase.sh/subscribe" target="_blank" rel="noopener">Get the launch price first →</a>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="box">
+      <img src="img/jonathan-studio.jpg" width="933" height="1400" alt="Jonathan in his studio with his dog" loading="lazy">
+      <div class="t">
+        <p class="kicker">Behind the plug</p>
+        <h2 id="about-h" class="display">Hi, I'm Jonathan.</h2>
+        <p>I'm a producer and songwriter in Tel Aviv, making music as JUNO VINE. I wanted a sidechain I could just play, without setting anything up. So I built one: a fast, creative tool for any sidechain idea that pops into your head. MANYUKO is my small studio for simple, fun tools that do something serious under the hood.</p>
+        <p class="mail">Questions? <a href="mailto:hello@manyuko.com">hello@manyuko.com</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="display">FAQ</h2>
+  <details><summary>Does it add latency or color the sound?</summary><p>No. Zero added latency, and it only changes volume. When it isn't dipping, your sound passes through untouched.</p></details>
+  <details><summary>Does it record my audio?</summary><p>No. It works live on whatever comes in and only remembers your taps, saved with your project.</p></details>
+  <details><summary>Which DAWs and systems?</summary><p>Any Mac DAW with VST3, Audio Unit or AAX. Apple Silicon and Intel. No Windows version yet.</p></details>
+  <details><summary>How many computers can I use it on?</summary><p>Two. You activate it by signing in once on each computer, and you can move it to a new computer whenever you like.</p></details>
+  <details><summary>What if it's not for me?</summary><p>Write to hello@manyuko.com within 14 days of buying and you get your money back.</p></details>
+  <details><summary>Will I get updates?</summary><p>Yes. Every 1.x update is free, and the plugin tells you when a new version is out.</p></details>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="wrap">
+    <h2 id="final-h" class="display">Ready to play<br>your sidechain?</h2>
+    <a class="btn dark" href="#buy">Buy it now · $29</a>
+  </div>
+</section>
+
+<footer><span>© 2026 MANYUKO · Tel Aviv</span><span>@manyuko.audio · <a href="mailto:hello@manyuko.com">hello@manyuko.com</a></span></footer>
+
+<script>
+// load the demo at the right size for this screen
+(function(){
+  const f=document.getElementById("demoFrame");
+  const phone=window.matchMedia("(max-width: 700px)").matches;
+  f.src = phone ? "demo/index.html?mobile=1" : "demo/index.html";
+  function size(){
+    const w=f.clientWidth;
+    if(phone){ const s=Math.max(0.3,(w-8)/640); f.style.height=Math.round(580*s+96)+"px"; }
+    else { const s=Math.max(0.3,Math.min(1.25,(w-24)/980)); f.style.height=Math.round(736*s+150)+"px"; }
+  }
+  size(); window.addEventListener("resize",size);
+})();
+</script>
+</body>
+</html>
