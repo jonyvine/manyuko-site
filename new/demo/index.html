@@ -60,13 +60,14 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 .plugin.open{}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .logo{color:var(--ink);line-height:.9;margin:0}
-.logo{display:flex;flex-direction:column;align-items:center;gap:7px}
-.logo .mk{position:relative;display:block;font-family:"Rubik",var(--logo);font-weight:900;font-size:56px;letter-spacing:.01em;line-height:.9}
+.logo{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.logo .mk{position:relative;display:block;font-family:"Rubik",var(--logo);font-weight:900;font-size:56px;letter-spacing:-.035em;line-height:.86;white-space:nowrap}
 .logo .mk i{position:absolute;left:100%;font-style:normal;color:var(--jelly)}
-.logo .prod{display:block;font-family:"Rubik",var(--logo);font-weight:900;font-size:28px;line-height:1}
+/* logo v1 (Dec 2026): THE SPOON and the tagline run exactly as wide as MANYUKO */
+.logo .prod{display:flex;justify-content:space-between;font-family:"Rubik",var(--logo);font-weight:900;font-size:23px;line-height:1}
 .logo .prod b{font-weight:900;color:var(--jelly)}
-.brand{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:6px;position:relative;z-index:2}
-.tagline{margin:0;padding-left:.19em;text-align:center;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--ink)}
+.brand{display:flex;flex-direction:column;align-items:stretch;width:max-content;gap:7px;margin-top:6px;position:relative;z-index:2}
+.tagline{margin:0;display:flex;justify-content:space-between;font-family:var(--mono);font-weight:400;font-size:10.5px;line-height:1;text-transform:uppercase;color:var(--ink)}
 /* the mascot in the corner of the main screen: a new pose with every dip */
 .cdancer{position:absolute;left:24px;bottom:16px;width:116px;height:116px;pointer-events:none;isolation:isolate;z-index:1;transition:opacity .25s ease}
 .plugin:not(.open) .cdancer{opacity:0;visibility:hidden}
@@ -265,8 +266,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 
 @media (prefers-reduced-motion:reduce){ .plugin,.switch .track,.switch .knobdot{transition:none} #recIcon.on i{animation:none} }
 </style>
-<link rel="stylesheet" href="web.css?v=056">
-<script src="host.js?v=056"></script>
+<link rel="stylesheet" href="web.css?v=057">
+<script src="host.js?v=057"></script>
 </head>
 <body>
 <div id="wb-bar" role="group" aria-label="Demo player">
@@ -295,7 +296,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 
   <section class="plugin" id="plugin" aria-label="The Spoon prototype">
     <header class="top">
-      <div class="brand" id="brand"><h1 class="logo"><span class="mk" id="mkWord">MANYUKO<i>.</i></span><span class="prod"><b>THE</b> SPOON</span></h1><p class="tagline">Play your sidechain</p></div>
+      <div class="brand" id="brand"><h1 class="logo"><span class="mk" id="mkWord">MANYUKO<i>.</i></span><span class="prod" aria-label="THE SPOON"><b>T</b><b>H</b><b>E</b><span>&nbsp;</span><span>S</span><span>P</span><span>O</span><span>O</span><span>N</span></span></h1><p class="tagline" aria-label="Play your sidechain"><span>P</span><span>L</span><span>A</span><span>Y</span><span>&nbsp;</span><span>Y</span><span>O</span><span>U</span><span>R</span><span>&nbsp;</span><span>S</span><span>I</span><span>D</span><span>E</span><span>C</span><span>H</span><span>A</span><span>I</span><span>N</span></p></div>
       <div class="toprt"><button id="ctlBtn" class="ctlbtn" type="button" aria-expanded="false" aria-controls="drawer" title="Open the lid: all the controls">
         <span class="cknob"><svg viewBox="0 0 80 72" width="104" height="94" aria-hidden="true" style="overflow:visible"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
           <g class="steam" fill="none" stroke="var(--jelly)" stroke-width="2.6"><path d="M30 11 q-4 -6 0 -10"/><path d="M40 9 q-4 -6 0 -10"/><path d="M50 11 q-4 -6 0 -10"/></g>
@@ -1615,6 +1616,6 @@ requestAnimationFrame(reportSize);
 requestAnimationFrame(frame);
 })();
 </script>
-<script src="party.js?v=056"></script>
+<script src="party.js?v=057"></script>
 </body>
 </html>

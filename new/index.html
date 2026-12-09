@@ -24,7 +24,7 @@ img,video{max-width:100%;height:auto;display:block}
 .banner{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:10px 16px}
 .banner a{color:var(--pink)}
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
-header.top .logo img{height:clamp(64px,10vw,104px);width:auto}
+header.top .logo img{height:clamp(50px,8vw,84px);width:auto}
 header.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:500;font-size:15px}
 header.top nav a{text-decoration:none}
 header.top nav .btn{padding:12px 20px;font-size:15px}
@@ -110,7 +110,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="#" aria-label="MANYUKO home"><img src="img/manyuko-wordmark.png" alt="MANYUKO" width="757" height="200"></a>
+    <a class="logo" href="#" aria-label="MANYUKO home"><img src="img/logo/manyuko-header.png" alt="MANYUKO" width="1200" height="227"></a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#try">Try it</a>
@@ -249,7 +249,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 (function(){
   const f=document.getElementById("demoFrame");
   const phone=window.matchMedia("(max-width: 700px)").matches;
-  f.src = phone ? "demo/index.html?mobile=1&v=056" : "demo/index.html?v=056";
+  f.src = phone ? "demo/index.html?mobile=1&v=057" : "demo/index.html?v=057";
   function size(){
     const w=f.clientWidth;
     if(phone){ const s=Math.max(0.3,(w-8)/640); f.style.height=Math.round(580*s+96)+"px"; }
