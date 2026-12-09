@@ -43,7 +43,7 @@ header.top nav a:not(.btn){text-decoration:none;border:2px solid var(--ink);bord
 header.top nav a:not(.btn):hover{background:var(--ink);color:var(--paper)}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
 .hero .pic{flex:1 1 400px;min-width:0;position:relative}
-.hero .pic .main{width:78%;border-radius:28px;background:#f4f2ec}
+.hero .pic .main{width:78%}
 .dancer{position:absolute;right:-3%;bottom:3%;width:33%;aspect-ratio:1;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dancer::before{content:"";position:absolute;left:24%;right:24%;bottom:2.5%;height:6%;border-radius:50%;background:rgba(80,60,80,.18);z-index:-1}
 .dz{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 100%;background-position:0% 0}
@@ -51,14 +51,14 @@ header.top nav a:not(.btn):hover{background:var(--ink);color:var(--paper)}
 .dz.tint{background-color:var(--pink);-webkit-mask-image:url(demo/dancer-mask.png);mask-image:url(demo/dancer-mask.png);-webkit-mask-size:800% 100%;mask-size:800% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:multiply}
 .hero .pic .mascot{position:absolute;right:3%;bottom:4%;width:27%}
 /* hero party: confetti, disco ball, crowd hands (from Jelly mode) */
-.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#f4f2ee;box-shadow:0 20px 50px rgba(17,17,17,.12);isolation:isolate}
+.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#232120;box-shadow:0 20px 50px rgba(17,17,17,.25);isolation:isolate}
 .party{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .party i{position:absolute;top:-6%;width:10px;height:16px;border-radius:2px;opacity:.9;animation:fall linear infinite}
 .party i.dot{width:10px;height:10px;border-radius:50%}
 @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(118vh) rotate(720deg)}}
 .hero .pic .main,.dancer{position:relative;z-index:1}
 .dancer{position:absolute;bottom:15%!important;right:2%!important;z-index:3}
-.beam{position:absolute;top:-8%;width:46%;height:112%;z-index:2;pointer-events:none;mix-blend-mode:multiply;opacity:.32;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sweep 6s ease-in-out infinite alternate}
+.beam{position:absolute;top:-8%;width:46%;height:112%;z-index:2;pointer-events:none;opacity:.16;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sweep 6s ease-in-out infinite alternate}
 .beam.b1{left:-6%;background:linear-gradient(#ffe36e,#fff2b0 70%,transparent)}
 .beam.b2{right:-4%;background:linear-gradient(#9fe7ff,#d8f6ff 70%,transparent);animation-delay:-3s}
 @keyframes sweep{0%{transform:rotate(-14deg)}100%{transform:rotate(14deg)}}
@@ -191,7 +191,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
       <div class="party" id="party" aria-hidden="true"></div>
       <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
       <img class="ball" src="demo/party-ball.png" alt="" aria-hidden="true">
-      <img class="main" src="img/spoon-jelly.jpg" width="956" height="1200" alt="THE SPOON dipping into pink jelly">
+      <img class="main" src="img/spoon-jelly.png" width="956" height="1200" alt="THE SPOON dipping into pink jelly">
       <div class="dancer" id="dancer" role="img" aria-label="The MANYUKO mascot dancing"><div class="dz base" id="dzBase"></div><div class="dz tint" id="dzTint"></div></div>
       <div class="crowd" id="crowd" aria-hidden="true"></div>
     </div>
