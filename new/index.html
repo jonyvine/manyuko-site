@@ -47,20 +47,20 @@ header.top nav .btn{padding:12px 20px;font-size:15px}
 .dz.tint{background-color:var(--pink);-webkit-mask-image:url(demo/dancer-mask.png);mask-image:url(demo/dancer-mask.png);-webkit-mask-size:800% 100%;mask-size:800% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:multiply}
 .hero .pic .mascot{position:absolute;right:3%;bottom:4%;width:27%}
 /* hero party: confetti, disco ball, crowd hands (from Jelly mode) */
-.hero .pic{padding-bottom:9%}
-.party{position:absolute;inset:-4% -4% 0 -4%;pointer-events:none;overflow:hidden;z-index:2}
+.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#f4f2ee;box-shadow:0 20px 50px rgba(17,17,17,.12);isolation:isolate}
+.party{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .party i{position:absolute;top:-6%;width:10px;height:16px;border-radius:2px;opacity:.9;animation:fall linear infinite}
 .party i.dot{width:10px;height:10px;border-radius:50%}
 @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(118vh) rotate(720deg)}}
 .hero .pic .main,.dancer{position:relative;z-index:1}
-.dancer{position:absolute;bottom:13%!important;z-index:3}
+.dancer{position:absolute;bottom:15%!important;right:2%!important;z-index:3}
 .beam{position:absolute;top:-8%;width:46%;height:112%;z-index:2;pointer-events:none;mix-blend-mode:multiply;opacity:.32;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sweep 6s ease-in-out infinite alternate}
 .beam.b1{left:-6%;background:linear-gradient(#ffe36e,#fff2b0 70%,transparent)}
 .beam.b2{right:-4%;background:linear-gradient(#9fe7ff,#d8f6ff 70%,transparent);animation-delay:-3s}
 @keyframes sweep{0%{transform:rotate(-14deg)}100%{transform:rotate(14deg)}}
-.ball{position:absolute;left:4%;top:-2%;width:15%;z-index:2;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite alternate;pointer-events:none}
+.ball{position:absolute;left:5%;top:0;width:15%;z-index:2;transform-origin:50% 0;animation:swing 2.4s ease-in-out infinite alternate;pointer-events:none}
 @keyframes swing{0%{transform:rotate(-6deg)}100%{transform:rotate(6deg)}}
-.crowd{position:absolute;left:-4%;right:-4%;bottom:0;aspect-ratio:1000/160.5;z-index:3;background:url(demo/party-hands.png) no-repeat 0 0/100% 200%;pointer-events:none}
+.crowd{position:absolute;left:0;right:0;bottom:-1%;aspect-ratio:1000/160.5;z-index:3;background:url(demo/party-hands.png) no-repeat 0 0/100% 200%;pointer-events:none}
 .crowd.up{background-position:0 100%;transform:translateY(-4%)}
 @media (prefers-reduced-motion:reduce){.party i,.beam,.ball{animation:none}.party{display:none}}
 .daws{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
