@@ -45,7 +45,8 @@ header.top nav a:not(.btn)+a:not(.btn){border-left:2px solid var(--ink)}
 header.top nav a:not(.btn):hover{color:var(--deep)}
 header.top nav .btn{margin-left:16px}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
-.hero .stage{flex:1 1 400px;min-width:0;background:var(--ink);border-radius:32px;padding:clamp(14px,2.5vw,26px)}
+.hero .stage{flex:1 1 400px;min-width:0;background:var(--ink);border-radius:32px 0 0 32px;padding:clamp(18px,3vw,36px);margin-right:calc(-24px - max(0px,(100vw - 1200px) / 2))}
+html,body{overflow-x:clip}
 .hero .pic{position:relative}
 .hero .pic .main{width:78%}
 .dancer{position:absolute;right:-3%;bottom:3%;width:33%;aspect-ratio:1;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -111,6 +112,7 @@ header.top nav{justify-content:center}
 .mixers .wrap{text-align:center}
 .final .wrap{justify-content:center;text-align:center}
 .phone-note{text-align:center}
+.hero .stage{margin:0 -24px;border-radius:0;padding:28px 24px}
 .final h2{width:100%}
 .card{text-align:center;align-items:center}
 footer{flex-direction:column;align-items:center;text-align:center}
