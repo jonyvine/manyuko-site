@@ -47,8 +47,10 @@ header.top nav a:not(.btn):hover{color:var(--deep)}
 header.top nav .btn{margin-left:16px}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
 .hero .stage{flex:1 1 400px;min-width:0;align-self:flex-end}
-.hero-mascot{display:block;width:64%;margin:0 auto;transform-origin:50% 100%;animation:bob .5s ease-in-out infinite alternate;cursor:pointer}
-@keyframes bob{0%{transform:translateY(0) rotate(-2.5deg)}100%{transform:translateY(-3%) rotate(2.5deg)}}
+.hero-mascot{display:block;width:64%;margin:0 auto;transform-origin:50% 100%;animation:bob 2s steps(1,end) infinite;cursor:pointer}
+@keyframes bob{0%{transform:rotate(-4deg)}25%{transform:translateY(-4%) rotate(3deg)}50%{transform:scaleX(-1) rotate(-3deg)}75%{transform:scaleX(-1) translateY(-4%) rotate(4deg)}}
+.hero-dancer{display:none;position:relative;z-index:3;width:78%;margin:0 auto;aspect-ratio:1;isolation:isolate;cursor:pointer}
+@media (max-width:700px){.hero-mascot{display:none}.hero-dancer{display:block}}
 .hero-mascot.wig{animation:wig .45s ease-in-out}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.04)}75%{transform:rotate(9deg) scale(1.04)}}
 html,body{overflow-x:clip}
@@ -205,6 +207,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
       <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
       <img class="ball" src="demo/party-ball.png" alt="" aria-hidden="true">
       <img class="main hero-mascot" id="heroMascot" src="img/mascot-spoon.png" width="815" height="960" alt="The MANYUKO mascot holding up a spoon">
+      <div class="hero-dancer" id="heroDancer" role="img" aria-label="The MANYUKO mascot dancing"><div class="dz base" id="dzBase"></div><div class="dz tint" id="dzTint"></div></div>
       <div class="crowd" id="crowd" aria-hidden="true"></div>
     </div>
     </div>
@@ -319,7 +322,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   if(m) m.addEventListener("click",()=>{ m.classList.remove("wig"); void m.offsetWidth; m.classList.add("wig"); setTimeout(()=>m.classList.remove("wig"),460); });
   const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(still){ if(m) m.style.animation="none"; return; }
-  setInterval(()=>{ if(crowd) crowd.classList.toggle("up"); },500);
+  const b=document.getElementById("dzBase"), t=document.getElementById("dzTint"), d=document.getElementById("heroDancer"); let pose=0;
+  function move(){ if(!b) return; let q; do{ q=Math.floor(Math.random()*8); }while(q===pose); pose=q;
+    const pos=(q*100/7).toFixed(4)+"% 0"; b.style.backgroundPosition=pos; t.style.webkitMaskPosition=pos; t.style.maskPosition=pos; }
+  if(d) d.addEventListener("click",move);
+  setInterval(()=>{ if(crowd) crowd.classList.toggle("up"); move(); },500);
   const cols=["#ff4f9a","#ffd23f","#3ec5ff","#8ef56b","#b27bff","#ff8a3d"];
   for(let i=0;i<52;i++){ const c=document.createElement("i"); if(i%3===0) c.className="dot";
     c.style.left=(Math.random()*100).toFixed(1)+"%"; c.style.background=cols[i%cols.length];
