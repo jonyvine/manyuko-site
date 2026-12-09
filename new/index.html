@@ -21,6 +21,9 @@ img,video{max-width:100%;height:auto;display:block}
 .btn.pink{background:var(--pink);color:var(--ink)}.btn.pink:hover{background:#ff6aae;color:var(--ink)}
 .btn.dark{background:var(--ink);color:var(--paper)}.btn.dark:hover{color:#fff;background:#2a2825}
 .btn.line{border:2px solid var(--ink);padding:14px 24px;font-weight:600}
+.btn.big{font-size:22px;font-weight:800;padding:22px 42px;border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn.big:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--ink)}.btn.big:active{transform:translateY(6px);box-shadow:0 0 0 var(--ink)}
+@media (max-width:600px){.btn.big{display:block;width:100%;box-sizing:border-box;font-size:21px}}
 .banner{background:var(--ink);color:var(--paper);text-align:center;font-size:14px;padding:10px 16px}
 .banner a{color:var(--pink)}
 header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
@@ -33,7 +36,7 @@ header.top nav .btn{padding:12px 20px;font-size:15px}
 .hero h1{font-size:clamp(44px,7vw,72px);line-height:.98}
 .hero h1 span{color:var(--deep)}
 .hero p.lead{font-size:clamp(18px,2vw,21px);margin:0;max-width:520px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
 .hero .pic{flex:1 1 400px;min-width:0;position:relative}
 .hero .pic .main{width:78%;border-radius:28px;background:#f4f2ec}
@@ -115,7 +118,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
       <a href="#how">How it works</a>
       <a href="#try">Try it</a>
       <a href="#about">About</a>
-      <a class="btn dark" href="#buy">Buy it now</a>
+      <a class="btn pink" href="#buy">Buy it now</a>
     </nav>
   </header>
 
@@ -126,7 +129,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
       <h1 id="hero-h" class="display">Play your<br><span>sidechain.</span></h1>
       <p class="lead">Tap a key and your sound dips. Short tap, short dip. Hold it, it stays down. No routing, no ratio, no threshold. Just play it.</p>
       <div class="ctas">
-        <a class="btn pink" href="#buy">Buy it now · $29</a>
+        <a class="btn pink big" href="#buy">Buy it now · $29</a>
         <a class="btn line" href="#try">Try it in your browser</a>
       </div>
       <div class="ticks"><span>✓ 14-day refund</span><span>✓ Free updates for all 1.x</span><span>✓ Mac · VST3 · AU · AAX</span></div>
@@ -188,7 +191,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
         <div class="name">THE SPOON</div>
         <div class="price"><span class="now">$29</span><s>$39</s><span class="tag">Launch price</span></div>
         <p class="small">Mac · VST3, AU, AAX<br>2 computers per license<br>Free updates for all 1.x · 14-day refund</p>
-        <a class="btn pink" href="#notify">Buy it now</a>
+        <a class="btn pink big" href="#notify">Buy it now</a>
       </div>
       <div class="offer soon">
         <p class="kicker">Coming next</p>
@@ -229,7 +232,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <h2 id="final-h" class="display">Ready to play<br>your sidechain?</h2>
-    <a class="btn dark" href="#buy">Buy it now · $29</a>
+    <a class="btn dark big" href="#buy" style="box-shadow:0 6px 0 rgba(0,0,0,.35);border-color:var(--ink)">Buy it now · $29</a>
   </div>
 </section>
 
