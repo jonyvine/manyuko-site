@@ -45,7 +45,7 @@ header.top nav a:not(.btn)+a:not(.btn){border-left:2px solid var(--ink)}
 header.top nav a:not(.btn):hover{color:var(--deep)}
 header.top nav .btn{margin-left:16px}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
-.hero .stage{flex:1 1 400px;min-width:0;background:var(--ink);border-radius:32px 0 0 32px;padding:clamp(18px,3vw,36px);margin-right:calc(-24px - max(0px,(100vw - 1200px) / 2))}
+.hero .stage{flex:1 1 400px;min-width:0;padding:8px}
 html,body{overflow-x:clip}
 .hero .pic{position:relative}
 .hero .pic .main{width:78%}
@@ -56,7 +56,7 @@ html,body{overflow-x:clip}
 .dz.tint{background-color:var(--pink);-webkit-mask-image:url(demo/dancer-mask.png);mask-image:url(demo/dancer-mask.png);-webkit-mask-size:800% 100%;mask-size:800% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:multiply}
 .hero .pic .mascot{position:absolute;right:3%;bottom:4%;width:27%}
 /* hero party: confetti, disco ball, crowd hands (from Jelly mode) */
-.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#f4f2ee;isolation:isolate;border-color:#f4f2ee}
+.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#f4f2ee;isolation:isolate;border:1.5px solid var(--ink);border-radius:6px;outline:1.5px solid var(--ink);outline-offset:6px}
 .party{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .party i{position:absolute;top:-6%;width:10px;height:16px;border-radius:2px;opacity:.9;animation:fall linear infinite}
 .party i.dot{width:10px;height:10px;border-radius:50%}
@@ -112,7 +112,7 @@ header.top nav{justify-content:center}
 .mixers .wrap{text-align:center}
 .final .wrap{justify-content:center;text-align:center}
 .phone-note{text-align:center}
-.hero .stage{margin:0 -24px;border-radius:0;padding:28px 24px}
+
 .final h2{width:100%}
 .card{text-align:center;align-items:center}
 footer{flex-direction:column;align-items:center;text-align:center}
