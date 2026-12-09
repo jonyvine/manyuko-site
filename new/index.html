@@ -31,7 +31,8 @@ header.top .logo img{height:clamp(50px,8vw,84px);width:auto}
 header.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-weight:500;font-size:15px}
 header.top nav a{text-decoration:none}
 header.top nav .btn{padding:12px 20px;font-size:15px}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:32px 0 64px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:32px 0 0}
+.hero .text{padding-bottom:64px}
 .hero .text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .hero h1{font-size:clamp(44px,7vw,72px);line-height:.98}
 .hero h1 span{color:var(--deep)}
@@ -45,10 +46,14 @@ header.top nav a:not(.btn)+a:not(.btn){border-left:2px solid var(--ink)}
 header.top nav a:not(.btn):hover{color:var(--deep)}
 header.top nav .btn{margin-left:16px}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
-.hero .stage{flex:1 1 400px;min-width:0;padding:8px}
+.hero .stage{flex:1 1 400px;min-width:0;align-self:flex-end}
+.hero-mascot{display:block;width:64%;margin:0 auto;transform-origin:50% 100%;animation:bob .5s ease-in-out infinite alternate;cursor:pointer}
+@keyframes bob{0%{transform:translateY(0) rotate(-2.5deg)}100%{transform:translateY(-3%) rotate(2.5deg)}}
+.hero-mascot.wig{animation:wig .45s ease-in-out}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.04)}75%{transform:rotate(9deg) scale(1.04)}}
 html,body{overflow-x:clip}
 .hero .pic{position:relative}
-.hero .pic .main{width:78%}
+
 .dancer{position:absolute;right:-3%;bottom:3%;width:33%;aspect-ratio:1;isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dancer::before{content:"";position:absolute;left:24%;right:24%;bottom:2.5%;height:6%;border-radius:50%;background:rgba(80,60,80,.18);z-index:-1}
 .dz{position:absolute;inset:0;background-repeat:no-repeat;background-size:800% 100%;background-position:0% 0}
@@ -56,7 +61,7 @@ html,body{overflow-x:clip}
 .dz.tint{background-color:var(--pink);-webkit-mask-image:url(demo/dancer-mask.png);mask-image:url(demo/dancer-mask.png);-webkit-mask-size:800% 100%;mask-size:800% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mix-blend-mode:multiply}
 .hero .pic .mascot{position:absolute;right:3%;bottom:4%;width:27%}
 /* hero party: confetti, disco ball, crowd hands (from Jelly mode) */
-.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:hidden;background:#f4f2ee;isolation:isolate;border:1.5px solid var(--ink);border-radius:6px;outline:1.5px solid var(--ink);outline-offset:6px}
+.hero .pic{padding:5% 4% 15%;border:2.5px solid var(--ink);border-radius:28px;overflow:visible;background:transparent;isolation:isolate;border:0;border-radius:0;padding:6% 0 16%}
 .party{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .party i{position:absolute;top:-6%;width:10px;height:16px;border-radius:2px;opacity:.9;animation:fall linear infinite}
 .party i.dot{width:10px;height:10px;border-radius:50%}
@@ -199,8 +204,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
       <div class="party" id="party" aria-hidden="true"></div>
       <div class="beam b1" aria-hidden="true"></div><div class="beam b2" aria-hidden="true"></div>
       <img class="ball" src="demo/party-ball.png" alt="" aria-hidden="true">
-      <img class="main" src="img/spoon-jelly.png" width="956" height="1200" alt="THE SPOON dipping into pink jelly">
-      <div class="dancer" id="dancer" role="img" aria-label="The MANYUKO mascot dancing"><div class="dz base" id="dzBase"></div><div class="dz tint" id="dzTint"></div></div>
+      <img class="main hero-mascot" id="heroMascot" src="img/mascot-spoon.png" width="815" height="960" alt="The MANYUKO mascot holding up a spoon">
       <div class="crowd" id="crowd" aria-hidden="true"></div>
     </div>
     </div>
@@ -309,22 +313,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <footer><span>© 2026 MANYUKO · Tel Aviv</span><span>@manyuko.audio · <a href="mailto:hello@manyuko.com">hello@manyuko.com</a></span></footer>
 
 <script>
-// the mascot dances on the beat (120 BPM), and does a new move when you poke him
+// hero: the mascot bounces on the beat; the crowd jumps with him; poke him for a wiggle
 (function(){
-  const b=document.getElementById("dzBase"), t=document.getElementById("dzTint"), d=document.getElementById("dancer");
-  let pose=0;
-  function move(){ let p; do{ p=Math.floor(Math.random()*8); }while(p===pose); pose=p;
-    const pos=(p*100/7).toFixed(4)+"% 0"; b.style.backgroundPosition=pos; t.style.webkitMaskPosition=pos; t.style.maskPosition=pos; }
-  const crowd=document.getElementById("crowd"), party=document.getElementById("party");
-  function beat(){ move(); if(crowd) crowd.classList.toggle("up"); }
-  d.addEventListener("click", move);
+  const m=document.getElementById("heroMascot"), crowd=document.getElementById("crowd"), party=document.getElementById("party");
+  if(m) m.addEventListener("click",()=>{ m.classList.remove("wig"); void m.offsetWidth; m.classList.add("wig"); setTimeout(()=>m.classList.remove("wig"),460); });
   const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!still){ setInterval(beat, 500);
-    const cols=["#ff4f9a","#ffd23f","#3ec5ff","#8ef56b","#b27bff","#ff8a3d"];
-    for(let i=0;i<52;i++){ const c=document.createElement("i"); if(i%3===0) c.className="dot";
-      c.style.left=(Math.random()*100).toFixed(1)+"%"; c.style.background=cols[i%cols.length];
-      const dur=5+Math.random()*6; c.style.animationDuration=dur.toFixed(1)+"s"; c.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
-      party.appendChild(c); } }
+  if(still){ if(m) m.style.animation="none"; return; }
+  setInterval(()=>{ if(crowd) crowd.classList.toggle("up"); },500);
+  const cols=["#ff4f9a","#ffd23f","#3ec5ff","#8ef56b","#b27bff","#ff8a3d"];
+  for(let i=0;i<52;i++){ const c=document.createElement("i"); if(i%3===0) c.className="dot";
+    c.style.left=(Math.random()*100).toFixed(1)+"%"; c.style.background=cols[i%cols.length];
+    const dur=5+Math.random()*6; c.style.animationDuration=dur.toFixed(1)+"s"; c.style.animationDelay=(-Math.random()*dur).toFixed(1)+"s";
+    party.appendChild(c); }
 })();
 // phone: copy the site link so they can open it on a computer later
 (function(){
