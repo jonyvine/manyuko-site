@@ -48,7 +48,7 @@ const NATIVE = {
   },
 };
 window.__JUCE__ = {
-  initialisationData: { version: "0.5.7 · web", drawerOpen: MOBILE ? "0" : "1", scale: 1 },
+  initialisationData: { version: "0.5.7 · web", drawerOpen: "1", scale: 1 },
   backend: {
     addEventListener(name, f) { (handlers[name] = handlers[name] || []).push(f); return [name, f]; },
     removeEventListener() {},
@@ -185,11 +185,11 @@ function onMidi(e) {
 function fit() {
   const bar = document.getElementById("wb-bar");
   if (MOBILE) {
-    // show just the jelly scene (spoon, bowl, dancer), as big as the phone allows
-    const s = Math.max(0.3, (window.innerWidth - 8) / 640);
+    // phone: the whole plugin screen, shrunk to the phone's width (a look + a taste; tap anywhere to dip)
+    const s = Math.max(0.2, (window.innerWidth - 8) / 980);
     emit("scale", { s });
     const wrap = document.querySelector(".wrap");
-    if (wrap) { wrap.style.marginLeft = (-262 * s) + "px"; wrap.style.marginTop = (-128 * s) + "px"; wrap.style.marginRight = "0"; wrap.style.marginBottom = (580 * s - 736 * s - 0) + "px"; }
+    if (wrap) { wrap.style.marginLeft = "4px"; wrap.style.marginTop = "0"; wrap.style.marginRight = (980 * s - 980) + "px"; wrap.style.marginBottom = (736 * s - 736) + "px"; }
     return;
   }
   const availW = window.innerWidth - 24, availH = window.innerHeight - (bar ? bar.offsetHeight : 0) - 28;
@@ -210,7 +210,7 @@ function syncBar() {
   document.getElementById("wb-kick").setAttribute("aria-pressed", T.kick);
   document.getElementById("wb-pad").classList.toggle("on", T.source === "pad");
   document.getElementById("wb-own").classList.toggle("on", T.source === "file");
-  if (MOBILE) setStatus(T.playing ? "Tap anywhere on the jelly." : "Press play, then tap the jelly. Silent mode on? Turn it off to hear it.");
+  if (MOBILE) setStatus(T.playing ? "Tap anywhere to dip the sound." : "Press play, then tap anywhere. Silent mode on? Turn it off to hear it.");
   else setStatus(T.playing ? "" : (T.everPlayed ? "" : "Press play (or just tap the spoon) and play your sidechain."));
 }
 document.addEventListener("DOMContentLoaded", () => {

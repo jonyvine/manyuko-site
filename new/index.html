@@ -69,6 +69,10 @@ section{scroll-margin-top:16px}
 .demo-frame iframe{display:block;width:100%;height:860px;border:0}
 .demo-note{font-size:14px;color:var(--mute);text-align:center;margin:12px 0 0}
 .only-phone{display:none}
+.phone-note{background:var(--ink);color:var(--paper);border-radius:20px;padding:22px 22px 24px;margin:0 0 18px}
+.phone-note .pn-h{font-family:Rubik,sans-serif;font-weight:900;font-size:24px;line-height:1.1;color:var(--pink);margin:0 0 8px}
+.phone-note p{margin:0 0 16px;font-size:16px;line-height:1.5}
+.phone-note .btn{border:0;cursor:pointer;font-family:inherit;width:100%}
 @media (max-width:700px){.only-phone{display:block}.only-desk{display:none}}
 .mixers{background:var(--ink);color:var(--paper);margin-top:40px}
 .mixers .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:88px;padding-bottom:88px}
@@ -168,11 +172,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
         <p class="kicker">New here?</p>
         <h2 id="try-h" class="display">Watch the 2-minute tour.<br>Then try the real thing.</h2>
         <p class="only-desk">The full plugin screen and sound engine run right here in your browser. Press play, tap T, hear it.</p>
-        <p class="only-phone">On a phone you get a taste: tap the jelly and hear it dip. Open manyuko.com on a computer for the full demo.</p>
       </div>
     </div>
+    <div class="phone-note only-phone">
+      <p class="pn-h">The full demo is on a computer</p>
+      <p>On a phone you get a look and a taste: tap anywhere to hear it dip. Open manyuko.com on your computer to play the real thing: knobs, Auto-scoop, recording your taps.</p>
+      <button type="button" class="btn pink" id="copyLink">Send myself the link</button>
+    </div>
     <div class="demo-frame"><iframe id="demoFrame" src="about:blank" title="THE SPOON browser demo" allow="autoplay; midi" loading="lazy"></iframe></div>
-    <p class="demo-note">Headphones help.<span class="only-phone"> Silent mode on? Turn it off to hear it.</span></p>
+    <p class="demo-note">Headphones help.</p>
   </section>
 </div>
 
@@ -248,14 +256,23 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   d.addEventListener("click", move);
   if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(move, 500);
 })();
+// phone: copy the site link so they can open it on a computer later
+(function(){
+  const b=document.getElementById("copyLink"); if(!b) return;
+  b.addEventListener("click",async()=>{
+    const url="https://manyuko.com";
+    try{ if(navigator.share){ await navigator.share({title:"THE SPOON by MANYUKO",url}); return; } await navigator.clipboard.writeText(url); b.textContent="Copied. Open it on your computer"; }
+    catch(e){ b.textContent="manyuko.com"; }
+  });
+})();
 // load the demo at the right size for this screen
 (function(){
   const f=document.getElementById("demoFrame");
   const phone=window.matchMedia("(max-width: 700px)").matches;
-  f.src = phone ? "demo/index.html?mobile=1&v=0571" : "demo/index.html?v=0571";
+  f.src = phone ? "demo/index.html?mobile=1&v=0572" : "demo/index.html?v=0572";
   function size(){
     const w=f.clientWidth;
-    if(phone){ const s=Math.max(0.3,(w-8)/640); f.style.height=Math.round(580*s+96)+"px"; }
+    if(phone){ const s=Math.max(0.2,(w-8)/980); f.style.height=Math.round(736*s+132)+"px"; }
     else { const s=Math.max(0.3,Math.min(1.25,(w-24)/980)); f.style.height=Math.round(736*s+150)+"px"; }
   }
   size(); window.addEventListener("resize",size);
