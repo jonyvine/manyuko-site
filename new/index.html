@@ -37,6 +37,10 @@ header.top nav .btn{padding:12px 20px;font-size:15px}
 .hero h1 span{color:var(--deep)}
 .hero p.lead{font-size:clamp(18px,2vw,21px);margin:0;max-width:520px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn .was{font-weight:600;font-size:.8em;opacity:.55;margin-left:6px;text-decoration-thickness:2px}
+.launch-tag{align-self:flex-start;margin:0 0 -6px;background:var(--pink);color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+header.top nav a:not(.btn){text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;line-height:1}
+header.top nav a:not(.btn):hover{background:var(--ink);color:var(--paper)}
 .hero .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft)}
 .hero .pic{flex:1 1 400px;min-width:0;position:relative}
 .hero .pic .main{width:78%;border-radius:28px;background:#f4f2ec}
@@ -110,7 +114,8 @@ footer{flex-direction:column;align-items:center;text-align:center}
 .offer .price{justify-content:center}
 .offer .small{font-size:16px}
 .banner{font-size:16px;padding:12px 16px;line-height:1.4}
-header.top nav{font-size:18px;gap:28px}
+header.top nav{font-size:17px;gap:10px}
+.launch-tag{align-self:center}
 header.top nav .btn{font-size:18px;padding:14px 28px}
 .hero .ticks{font-size:16px}
 .kicker{font-size:15px}
@@ -175,8 +180,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
       <p class="kicker">THE SPOON · audio plugin</p>
       <h1 id="hero-h" class="display">Play your<br><span>sidechain.</span></h1>
       <p class="lead">Tap a key and your sound dips. Short tap, short dip. Hold it, it stays down. No routing, no ratio, no threshold. Just play it.</p>
+      <p class="launch-tag">Launch price · for a limited time</p>
       <div class="ctas">
-        <a class="btn pink big" href="#buy">Buy it now · $29</a>
+        <a class="btn pink big" href="#buy">Buy it now · $29 <s class="was">$39</s></a>
         <a class="btn line" href="#try">Try it in your browser</a>
       </div>
       <div class="ticks"><span>✓ 14-day refund</span><span>✓ Free updates for all 1.x</span><span>✓ Mac · VST3 · AU · AAX</span></div>
@@ -287,7 +293,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 <section class="final" aria-labelledby="final-h">
   <div class="wrap">
     <h2 id="final-h" class="display">Ready to play<br>your sidechain?</h2>
-    <a class="btn dark big" href="#buy" style="box-shadow:0 6px 0 rgba(0,0,0,.35);border-color:var(--ink)">Buy it now · $29</a>
+    <a class="btn dark big" href="#buy" style="box-shadow:0 6px 0 rgba(0,0,0,.35);border-color:var(--ink)">Buy it now · $29 <s class="was">$39</s></a>
   </div>
 </section>
 
