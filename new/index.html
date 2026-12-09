@@ -119,6 +119,8 @@ footer{flex-direction:column;align-items:center;text-align:center}
 .offer.main{background:#fff;border:3px solid var(--ink)}
 .offer.soon{background:#ebe7dd;border:2px dashed #8a857a}
 .offer .name{font-family:Rubik,sans-serif;font-weight:700;font-size:24px}
+.logo-name{font-family:Rubik,sans-serif!important;font-weight:900!important;font-size:30px!important;letter-spacing:.06em;line-height:1;text-transform:uppercase}
+.logo-name span{color:var(--pink)}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
 .price .now{font-family:Rubik,sans-serif;font-weight:900;font-size:clamp(42px,6vw,56px)}
 .price s{font-size:20px;color:var(--mute)}
@@ -230,10 +232,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 <div class="wrap">
   <section class="buy" id="buy" aria-labelledby="buy-h">
-    <h2 id="buy-h" class="display">Get THE SPOON</h2>
+    <h2 id="buy-h" class="display">GET THE SPOON</h2>
     <div class="offers">
       <div class="offer main">
-        <div class="name">THE SPOON</div>
+        <div class="name logo-name" aria-label="THE SPOON"><span>THE</span> SPOON</div>
         <div class="price"><span class="now">$29</span><s>$39</s><span class="tag">Launch price</span></div>
         <p class="small">Mac · VST3, AU, AAX<br>2 computers per license<br>Free updates for all 1.x · 14-day refund</p>
         <a class="btn pink big" href="#notify">Buy it now</a>
