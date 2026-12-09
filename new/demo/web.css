@@ -25,3 +25,4 @@ body{background:#e8e4dc!important;overflow:auto!important;display:flex!important
 .wb-mobile #wb-status{font-size:12.5px;line-height:1.4}
 .wb-mobile .wb-foot,.wb-mobile #ctlBtn,.wb-mobile .ver{display:none!important}
 .wb-mobile .wrap{position:relative;z-index:1}
+.wb-mobile .brand{visibility:hidden}
