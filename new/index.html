@@ -91,6 +91,19 @@ section{scroll-margin-top:16px}
 .phone-note p{margin:0 0 16px;font-size:16px;line-height:1.5}
 .phone-note .btn{border:0;cursor:pointer;font-family:inherit;width:100%}
 @media (max-width:700px){.only-phone{display:block}.only-desk{display:none}}
+/* phone: headings, logo and buttons centered */
+@media (max-width:700px){
+header.top{flex-direction:column;justify-content:center}
+header.top nav{justify-content:center}
+.display,.kicker{text-align:center}
+.hero .text{text-align:center;align-items:center}
+.hero p.lead{margin-left:auto;margin-right:auto}
+.hero .ctas,.hero .ticks{justify-content:center}
+.tour .t{text-align:center;align-items:center}
+.mixers .wrap{text-align:center}
+.final .wrap{justify-content:center;text-align:center}
+.phone-note{text-align:center}
+}
 .mixers{background:var(--ink);color:var(--paper);margin-top:40px}
 .mixers .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:88px;padding-bottom:88px}
 .mixers h2{flex:1 1 400px;font-size:clamp(40px,6vw,60px);line-height:1}
