@@ -4,6 +4,19 @@
 const RELEASE_NOTES = [0.0625, 0.125, 1 / 6, 0.25, 0.375, 1 / 3, 0.5, 0.75, 2 / 3, 1, 1.5, 2];
 const GRIDS = [0, 2, 1, 0.5, 0.25, 0.125, 0.0625, 2 / 3, 1 / 3, 1 / 6, 1 / 12, 1.5, 0.75, 0.375];
 const RATES = [2, 1, 0.5, 0.25, 0.125, 0.0625, 2 / 3, 1 / 3, 1 / 6, 1 / 12, 3, 1.5, 0.75, 0.375];
+// A newer Auto stretch cuts what it covers (same as the plugin).
+function overlay(list, r) {
+  const out = [], A = r.start, B = r.start + r.len;
+  for (const o of list) {
+    const oa = o.start, ob = o.start + o.len;
+    if (ob <= A || oa >= B) { out.push(o); continue; }
+    if (oa >= A && ob <= B) continue;
+    if (oa < A && ob > B) { out.push({ start: oa, len: A - oa, rate: o.rate }); out.push({ start: B, len: ob - B, rate: o.rate }); continue; }
+    if (oa < A) out.push({ start: oa, len: A - oa, rate: o.rate }); else out.push({ start: B, len: ob - B, rate: o.rate });
+  }
+  out.push(r); out.sort((x, y) => x.start - y.start); return out.slice(0, 512);
+}
+function blendText(m) { const ks = [...m.keys()].sort((a, b) => a - b); let out = "", i = 0; while (i < ks.length) { let j = i; const vs = []; while (j < ks.length && (j === i || ks[j] === ks[j - 1] + 1)) { vs.push(m.get(ks[j]).toFixed(3)); j++; } out += ks[i] + ":" + vs.join(",") + ";"; i = j; } return out; }
 const MAX_TAPS = 4096;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -67,6 +80,10 @@ class SpoonProcessor extends AudioWorkletProcessor {
     this.env = new Envelope(sampleRate);
     this.p = { howLong: 250, longUnit: 0, howDeep: 0.85, howSoft: 7, grid: 3, autoScoop: 0, autoRate: 1, speedBlender: 0, mode: 0, spoon: 0 };
     this.taps = [[], []];          // [pattern, song]: {start, len} in quarter notes
+    this.autos = [[], []];         // recorded Auto stretches: {start, len, rate}
+    this.blend = [new Map(), new Map()];   // Speed blender moves: step (1/32 beat) -> value
+    this.autoWasActive = false; this.autoPrevRate = -1; this.autoWasBlending = false;
+    this.recAuto = null; this.blendWriting = false; this.blendLast = -1; this.pend = null;
     this.poff = 0;                 // Pattern: the bar where its loop starts
     this.screenHeld = false; this.midiDown = 0; this.recording = false;
     this.tr = { playing: false, at: 0, ap: 0, bpm: 120 };
@@ -83,6 +100,8 @@ class SpoonProcessor extends AudioWorkletProcessor {
     else if (m.type === "midiReset") this.midiDown = 0;
     else if (m.type === "rec") this.recording = !!m.on;
     else if (m.type === "transport") this.tr = m.tr;
+    else if (m.type === "setAutos") { this.autos[m.mode] = m.autos.slice(0, 512); }
+    else if (m.type === "setBlend") { this.blend[m.mode] = new Map(m.blend); this.blendWriting = false; }
     else if (m.type === "setTaps") { this.taps[m.mode] = m.taps.slice(0, MAX_TAPS); this.recIndex = -1; if (typeof m.poff === "number") this.poff = m.poff; }
   }
   process(inputs, outputs) {
@@ -103,17 +122,11 @@ class SpoonProcessor extends AudioWorkletProcessor {
     const release = p.longUnit < 0.5 ? p.howLong / 1000 : RELEASE_NOTES[releaseNoteIndex(p.howLong)] * 60 / bpm;
     this.env.set({ floor: 1 - p.howDeep, attack: softSec, release, pump: p.longUnit >= 0.5 });
 
-    const autoOn = p.autoScoop >= 0.5 && playing;
-    const effRate = blendedRate(RATES[clamp(Math.round(p.autoRate), 0, RATES.length - 1)], p.speedBlender);
+    const liveAuto = p.autoScoop >= 0.5, paramRate = clamp(Math.round(p.autoRate), 0, RATES.length - 1);
+    const liveBlend = p.speedBlender || 0, userBlending = Math.abs(liveBlend) > 0.001;
     const bps = bpm / 60 / sr;
-    const autoAttack = Math.min(softSec, effRate * 60 / bpm / 10);
-    const autoHold = effRate * 60 / bpm * 0.5;
-    if (autoOn) {
-      const jumped = !this.wasPlaying || !this.wasAutoOn || Math.abs(ppq - this.expected) > bps * 4 + 1e-6;
-      if (jumped) { this.nextAuto = Math.ceil(ppq / effRate - 1e-9) * effRate; this.lastAuto = this.nextAuto - effRate; }
-      else { const want = Math.max(ppq, this.lastAuto + effRate); if (want < this.nextAuto) this.nextAuto = want; }
-    }
-    this.wasPlaying = playing; this.wasAutoOn = autoOn; this.expected = ppq + n * bps;
+    const jumped = !this.wasPlaying || Math.abs(ppq - this.expected) > bps * 4 + 1e-6;
+    this.wasPlaying = playing; this.expected = ppq + n * bps;
 
     const mode = p.mode >= 0.5 ? 1 : 0;
     const grid = GRIDS[clamp(Math.round(p.grid), 0, GRIDS.length - 1)];
@@ -129,11 +142,70 @@ class SpoonProcessor extends AudioWorkletProcessor {
       }
     }
     const canRecord = playing && this.recording;
+    const lanePos = beat => mode === 1 ? beat : ((((beat - this.poff) % loop) + loop) % loop);
+    const autos = this.autos[mode], bt = this.blend[mode];
+    const regs = [];
+    if (playing) {
+      const p0 = ppq, p1 = ppq + n * bps;
+      let a = (p0 - this.poff) % loop; if (a < 0) a += loop;
+      const offset = p0 - a;
+      for (const r of autos) {
+        if (mode === 1) { if (r.start < p1 && r.start + r.len > p0) regs.push([r.start, r.start + r.len, r.rate]); }
+        else for (let k = -1; k <= 1; k++) { const s0 = offset + r.start + k * loop; if (s0 < p1 && s0 + r.len > p0) regs.push([s0, s0 + Math.min(r.len, loop), r.rate]); }
+      }
+    }
+    let blendNow = liveBlend;
+    if (playing && !userBlending) { const v = bt.get(Math.floor(lanePos(ppq) * 32 + 1e-9)); if (v !== undefined) blendNow = v; }
+    // record the Speed blender
+    if (canRecord && userBlending) {
+      const i1 = Math.floor((ppq + n * bps) * 32);
+      const i0 = this.blendWriting && this.blendLast >= 0 && i1 - this.blendLast < 64 ? this.blendLast + 1 : Math.floor(ppq * 32);
+      for (let i = i0; i <= i1; i++) { let idx = Math.floor(lanePos(i / 32 + 1e-9) * 32 + 1e-9); if (mode === 0) idx = ((idx % (loop * 32)) + loop * 32) % (loop * 32); bt.set(idx, Math.round(liveBlend * 1000) / 1000); }
+      this.blendLast = i1; this.blendWriting = true; this.recVersion++;
+    } else if (this.blendWriting) {
+      if (canRecord) bt.set(Math.floor(lanePos(ppq) * 32 + 1e-9), 0);
+      this.blendWriting = false; this.blendLast = -1; this.recVersion++;
+    }
+    // record Auto stretches
+    {
+      const g = grid;
+      const close = endBeat => {
+        const R = this.recAuto; const len = Math.max(g > 0 ? g : 0.05, g > 0 ? lockLength(endBeat - R.startAbs, g) : endBeat - R.startAbs);
+        const r = { rate: R.rate, start: R.mode === 1 ? R.startAbs : ((((R.startAbs - this.poff) % loop) + loop) % loop), len: R.mode === 1 ? len : Math.min(len, loop) };
+        this.autos[R.mode] = overlay(this.autos[R.mode], r);
+        this.recAuto = null; this.pend = null; this.recVersion++;
+      };
+      if (this.recAuto && (!liveAuto || !canRecord || this.recAuto.mode !== mode || paramRate !== this.recAuto.rate))
+        close(playing ? ppq : this.recAuto.startAbs + (this.pend ? this.pend.len : 0));
+      if (!this.recAuto && canRecord && liveAuto) {
+        const st = g > 0 ? lockStart(ppq, g, bpm) : ppq;
+        if (mode === 0 && taps.length === 0 && autos.length === 0) { const bar = loop / 4; this.poff = Math.floor(st / bar + 1e-9) * bar; }
+        this.recAuto = { startAbs: st, rate: paramRate, mode };
+      }
+      if (this.recAuto) {
+        let st = this.recAuto.startAbs; if (this.recAuto.mode === 0) { st = (st - this.poff) % loop; if (st < 0) st += loop; }
+        this.pend = { start: st, len: Math.max(0, ppq - this.recAuto.startAbs), rate: this.recAuto.rate, mode: this.recAuto.mode };
+      }
+    }
     if (this.recIndex >= 0 && (!playing || this.recMode !== mode)) { this.recIndex = -1; this.recVersion++; }
 
     for (let i = 0; i < n; i++) {
       const beatNow = ppq + i * bps;
-      if (autoOn && beatNow >= this.nextAuto - 1e-9) { this.env.hit(autoAttack, autoHold); this.lastAuto = this.nextAuto; this.nextAuto += effRate; }
+      {
+        let rr = -1; for (const r of regs) if (beatNow >= r[0] && beatNow < r[1]) { rr = r[2]; break; }
+        const active = playing && (liveAuto || rr >= 0);
+        if (active) {
+          const rateIdx = (liveAuto && (canRecord || rr < 0)) ? paramRate : rr;
+          const effRate = blendedRate(RATES[rateIdx], blendNow);
+          const blending = Math.abs(blendNow) > 0.001, released = this.autoWasBlending && !blending;
+          this.autoWasBlending = blending;
+          if (!this.autoWasActive || rateIdx !== this.autoPrevRate || released || (i === 0 && jumped)) { this.nextAuto = Math.ceil(beatNow / effRate - 1e-9) * effRate; this.lastAuto = this.nextAuto - effRate; }
+          else { const want = Math.max(beatNow, this.lastAuto + effRate); if (want < this.nextAuto) this.nextAuto = want; }
+          if (beatNow >= this.nextAuto - 1e-9) { this.env.hit(Math.min(softSec, effRate * 60 / bpm / 10), effRate * 60 / bpm * 0.5); this.lastAuto = this.nextAuto; this.nextAuto += effRate; }
+          this.autoPrevRate = rateIdx;
+        }
+        this.autoWasActive = active;
+      }
       const tapNow = this.screenHeld || this.midiDown > 0;
       const live = tapNow || p.spoon >= 0.5;
       // live taps follow the Grid while playing (Free or stopped = right away)
@@ -147,7 +219,7 @@ class SpoonProcessor extends AudioWorkletProcessor {
         this.recStartAbs = lockStart(beatNow, grid, bpm);
         let start = this.recStartAbs;
         if (mode === 0) {
-          if (taps.length === 0) { const bar = loop / 4; this.poff = Math.floor(this.recStartAbs / bar + 1e-9) * bar; }
+          if (taps.length === 0 && autos.length === 0) { const bar = loop / 4; this.poff = Math.floor(this.recStartAbs / bar + 1e-9) * bar; }
           start = (start - this.poff) % loop; if (start < 0) start += loop;
         }
         taps.push({ start, len: grid > 0 ? grid : 0.05 });
@@ -169,11 +241,12 @@ class SpoonProcessor extends AudioWorkletProcessor {
     }
 
     if (++this.blocks % 5 === 0) {
-      const msg = { type: "tick", g: this.env.gain, ppq, playing, level: this.level, poff: this.poff, rec: this.recording };
+      const msg = { type: "tick", g: this.env.gain, ppq, playing, level: this.level, poff: this.poff, rec: this.recording, pend: this.pend };
       if (this.recVersion !== this.sentVersion) {
         this.sentVersion = this.recVersion;
         const flat = l => { const o = []; for (const t of l) o.push(t.start, t.len); return o; };
-        msg.taps = { pattern: flat(this.taps[0]), song: flat(this.taps[1]) };
+        const flatA = l => { const o = []; for (const r of l) o.push(r.start, r.len, r.rate); return o; };
+        msg.taps = { pattern: flat(this.taps[0]), song: flat(this.taps[1]), autosPattern: flatA(this.autos[0]), autosSong: flatA(this.autos[1]), blendPattern: blendText(this.blend[0]), blendSong: blendText(this.blend[1]) };
       }
       this.port.postMessage(msg);
     }

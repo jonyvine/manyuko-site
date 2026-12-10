@@ -30,12 +30,14 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--ink);color:var(--paper);font-family:var(--mono);display:block;padding:0;overflow:hidden;user-select:none;-webkit-user-select:none}
-.wrap{display:inline-block;transform-origin:0 0}
+.wrap{display:inline-block;transform-origin:0 0;position:relative}
 .daw,.notes,.hint{display:none!important}
 .modesw{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-left:10px}
 .modesw button{font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:0;background:transparent;color:var(--ink);padding:4px 11px}
 .modesw button.on{background:var(--ink);color:#fff}
 .lanetools{display:flex;align-items:center}
+.betaend{position:absolute;inset:0;z-index:90;display:grid;place-items:center;background:rgba(247,245,241,.94);font-family:var(--mono);text-align:center;color:var(--ink)}
+.betaend b{font-size:22px}.betaend p{font-size:14px;line-height:1.5;margin-top:10px}
 .ver{position:absolute;right:22px;bottom:5px;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--soft);opacity:.55}
 .plugin{position:relative}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -58,14 +60,52 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 .plugin.open{}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .logo{color:var(--ink);line-height:.9;margin:0}
-.logo small{display:block;font-family:"Rubik",var(--logo);font-weight:900;font-size:17px;letter-spacing:.01em;color:var(--jelly);margin-bottom:-2px}
-.logo span{display:block;font-family:"Rubik",var(--logo);font-weight:900;font-size:56px;letter-spacing:-.015em;line-height:.86}
-.brand{display:flex;flex-direction:column;gap:6px;position:relative;z-index:2}
-.tagline{margin:0;font-family:var(--mono);font-weight:400;font-size:12.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--ink)}
+.logo{display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.logo .mk{position:relative;display:block;font-family:"Rubik",var(--logo);font-weight:900;font-size:56px;letter-spacing:-.035em;line-height:.86;white-space:nowrap}
+.logo .mk i{position:absolute;left:100%;font-style:normal;color:var(--jelly)}
+/* logo v1 (Dec 2026): THE SPOON and the tagline run exactly as wide as MANYUKO */
+.logo .prod{display:flex;justify-content:space-between;font-family:"Rubik",var(--logo);font-weight:900;font-size:23px;line-height:1}
+.logo .prod b{font-weight:900;color:var(--jelly)}
+.brand{display:flex;flex-direction:column;align-items:stretch;width:max-content;gap:7px;margin-top:6px;position:relative;z-index:2}
+.tagline{margin:0;display:flex;justify-content:space-between;font-family:var(--mono);font-weight:400;font-size:10.5px;line-height:1;text-transform:uppercase;color:var(--ink)}
+/* the mascot in the corner of the main screen: a new pose with every dip */
+.cdancer{position:absolute;left:24px;bottom:16px;width:116px;height:116px;pointer-events:none;isolation:isolate;z-index:1;transition:opacity .25s ease}
+.plugin:not(.open) .cdancer{opacity:0;visibility:hidden}
 
 
 
 
+.toprt{display:flex;align-items:flex-start;gap:10px}
+.menubtn{width:38px;height:38px;flex:none;border:2px solid var(--ink);border-radius:10px;background:var(--paper);display:grid;place-items:center;cursor:pointer;margin-top:4px;padding:0}
+.menubtn i{display:block;width:16px;height:2px;background:var(--ink);box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink)}
+.menubtn[aria-expanded="true"]{background:var(--ink)}
+.menubtn{position:relative}.menubtn.has-upd::after{content:"";position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--jelly);border:2px solid var(--paper)}
+.smenu .upd{color:var(--jelly-deep, #d9206f);font-weight:600}
+.menubtn[aria-expanded="true"] i{background:var(--paper);box-shadow:0 -5px 0 var(--paper),0 5px 0 var(--paper)}
+.smenu{position:absolute;z-index:50;width:250px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 var(--ink);padding:8px 0;font-family:var(--mono);font-size:13px;user-select:none}
+.smenu[hidden],.ssub[hidden]{display:none}
+.smenu .it{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;font-weight:700;letter-spacing:.02em;cursor:pointer}
+.smenu .it small{font-weight:400;opacity:.6}
+.smenu .it:hover,.smenu .it.on{background:var(--ink);color:var(--paper)}
+.smenu .it:hover small,.smenu .it.on small{opacity:.8}
+.smenu .it.about{cursor:default;background:none;color:var(--ink)}
+.smenu .it.about small{opacity:.6}
+.smenu hr{border:0;border-top:1.5px solid rgba(0,0,0,.15);margin:6px 0}
+.smenu .lic{color:#1f8a4c}
+.smenu .it:hover .lic{color:#7fe0a6}
+.ssub{position:absolute;right:calc(100% + 6px);top:0;z-index:51;width:150px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:12px;box-shadow:5px 6px 0 var(--ink);padding:6px 0}
+.ssub .off{opacity:.38;cursor:not-allowed}
+.ssub .off small{display:block;font-size:9px;letter-spacing:.02em;line-height:1.1;margin-top:1px}
+.ssub div{padding:6px 14px;font-weight:700;cursor:pointer}
+.ssub div:hover{background:var(--ink);color:var(--paper)}
+.ssub div.sel{color:var(--jelly)}
+.ssub div.sel::before{content:"\25CF  "}
+.ssub div.off:hover{background:none;color:var(--ink)}
+.ratemenu{position:absolute;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:10px;box-shadow:3px 4px 0 var(--ink);padding:4px;display:grid;grid-template-columns:repeat(4,auto);gap:3px;font-family:var(--mono);font-size:11px}
+.ratemenu[hidden]{display:none}
+.ratemenu button{border:1.5px solid transparent;background:none;border-radius:6px;padding:4px 7px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+.ratemenu button:hover{border-color:var(--ink)}
+.ratemenu button.on{background:var(--pink);color:#fff}
 .ctlbtn{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;padding:0;margin:4px -6px 0 0;color:var(--ink);font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .cknob{display:block;filter:drop-shadow(0 3px 0 rgba(17,17,17,.08))}
 .cknob svg{display:block;overflow:visible}
@@ -101,7 +141,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 .badge[hidden]{display:none}
 
 /* drawer */
-.drawer{background:var(--paper-2);border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:14px;border:2px solid var(--ink)}
+.drawer{background:var(--paper-2);border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid var(--ink)}
 
 .tabs{display:flex;gap:6px}
 .tab{font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);background:transparent;border-radius:999px;padding:5px 14px;display:inline-flex;align-items:center;gap:6px}
@@ -123,7 +163,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 .ctlgroup{display:flex;flex-direction:column;align-items:center;gap:5px}
 
 .lanewrap{position:relative}
-#tl{width:100%;height:150px;display:block;border-radius:10px;background:var(--paper);border:2px solid var(--ink);touch-action:none}
+#tl{width:100%;height:162px;display:block;border-radius:10px;background:var(--paper);border:2px solid var(--ink);touch-action:none}
 .lanewrap{display:flex;flex-direction:column;gap:8px;position:relative}
 .tools{display:inline-flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
 .tools button{width:38px;height:32px;display:grid;place-items:center;border:0;background:var(--paper);padding:0}
@@ -226,8 +266,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 
 @media (prefers-reduced-motion:reduce){ .plugin,.switch .track,.switch .knobdot{transition:none} #recIcon.on i{animation:none} }
 </style>
-<link rel="stylesheet" href="web.css">
-<script src="host.js"></script>
+<link rel="stylesheet" href="web.css?v=0572">
+<script src="host.js?v=0572"></script>
 </head>
 <body>
 <div id="wb-bar" role="group" aria-label="Demo player">
@@ -256,8 +296,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
 
   <section class="plugin" id="plugin" aria-label="The Spoon prototype">
     <header class="top">
-      <div class="brand"><h1 class="logo"><small>THE</small><span>SPOON</span></h1><p class="tagline">Play your sidechain</p></div>
-      <button id="ctlBtn" class="ctlbtn" type="button" aria-expanded="false" aria-controls="drawer" title="Open the lid: all the controls">
+      <div class="brand" id="brand"><h1 class="logo"><span class="mk" id="mkWord">MANYUKO<i>.</i></span><span class="prod" aria-label="THE SPOON"><b>T</b><b>H</b><b>E</b><span>&nbsp;</span><span>S</span><span>P</span><span>O</span><span>O</span><span>N</span></span></h1><p class="tagline" aria-label="Play your sidechain"><span>P</span><span>L</span><span>A</span><span>Y</span><span>&nbsp;</span><span>Y</span><span>O</span><span>U</span><span>R</span><span>&nbsp;</span><span>S</span><span>I</span><span>D</span><span>E</span><span>C</span><span>H</span><span>A</span><span>I</span><span>N</span></p></div>
+      <div class="toprt"><button id="ctlBtn" class="ctlbtn" type="button" aria-expanded="false" aria-controls="drawer" title="Open the lid: all the controls">
         <span class="cknob"><svg viewBox="0 0 80 72" width="104" height="94" aria-hidden="true" style="overflow:visible"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
           <g class="steam" fill="none" stroke="var(--jelly)" stroke-width="2.6"><path d="M30 11 q-4 -6 0 -10"/><path d="M40 9 q-4 -6 0 -10"/><path d="M50 11 q-4 -6 0 -10"/></g>
           <g class="lid"><path d="M14 30 Q40 12 66 30 Z" fill="#f7f5f1"/><rect x="34" y="14" width="12" height="6" rx="3" fill="#111"/><path d="M24 26 Q34 20 42 19" fill="none" stroke="#fff" stroke-width="2.5"/></g>
@@ -266,8 +306,20 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.knob:focus-visi
           <path d="M4 41 h11 M65 41 h11" stroke-width="4"/>
           <path d="M22 44 v12" stroke="#fff" stroke-width="3" opacity=".7"/></g></svg></span>
         <span class="ctxt">Control stuff</span>
-      </button>
+      </button><button class="menubtn" id="menuBtn" type="button" title="Settings" aria-haspopup="true" aria-expanded="false"><i></i></button></div>
     </header>
+    <div class="cdancer" id="cdancer" aria-hidden="true"><div class="dz base" id="cdBase"></div><div class="dz tint" id="cdTint"></div></div>
+    <div class="smenu" id="smenu" hidden role="menu">
+      <div class="it upd" id="miUpd" hidden>Update available <small id="miUpdVal"></small></div>
+      <div class="it" id="miSize" data-plugin>Window size <small id="miSizeVal">100%</small></div>
+      <div class="ssub" id="ssub" hidden></div>
+      <div class="it" id="miKey">Tap key <small id="miKeyVal">T</small></div>
+      <hr>
+      <div class="it" id="miLic" data-lic>License <small class="lic">manage</small></div>
+      <div class="it" id="miHelp">Help &amp; manual <small>&#8599;</small></div>
+      <hr>
+      <div class="it about">THE SPOON <small id="miVer"></small></div>
+    </div>
 
     <div class="body">
       <div class="spooncol">
@@ -464,6 +516,14 @@ const RATES = [["1/2",2],["1/4",1],["1/8",0.5],["1/16",0.25],["1/32",0.125],["1/
 const S = { relSync:false, tapKey:{code:"KeyT",label:"T"}, midiNote:null, bpm:120, grid:0.5, gridName:"1/8", editGrid:0.5, editName:"1/8", release:250, depth:0.85, soft:0.007,
             kick:true, playing:false, rec:false, source:"pad", events:[], auto:false, rate:1, rateName:"1/4", mode:"pattern" };
 const TAPS={pattern:[], song:[]};
+// Also in the lane: where Auto was recorded on (each stretch at its own rate), and the Speed blender's moves.
+const AUTOS={pattern:[], song:[]};          // {b, len, rate} — rate = index in RATES
+const BLENDS={pattern:new Map(), song:new Map()};   // step (1/32 beat) -> value -1..1
+S.autos=AUTOS.pattern; S.blend=BLENDS.pattern;
+const BL_STEPS=32;
+const blendToText = m => { const ks=[...m.keys()].sort((a,b)=>a-b); let out="", i=0; while(i<ks.length){ let j=i; out+=ks[i]+":"; const vs=[]; while(j<ks.length && (j===i || ks[j]===ks[j-1]+1)){ vs.push(m.get(ks[j]).toFixed(3)); j++; } out+=vs.join(",")+";"; i=j; } return out; };
+const blendFromText = t => { const m=new Map(); for(const run of String(t||"").split(";")){ const c=run.indexOf(":"); if(c<0) continue; let k=parseInt(run.slice(0,c),10); for(const v of run.slice(c+1).split(",")){ if(v!=="") m.set(k++, Math.max(-1,Math.min(1,parseFloat(v)))); } } return m; };
+const autosFromFlat = a => { const out=[]; for(let i=0;i+2<(a||[]).length;i+=3) out.push({b:a[i], len:a[i+1], rate:a[i+2]|0}); return out; };
 let ctx=null, master, duck, padBus, kickBus, preAn, pad=null, fileBuf=null, fileNode=null, voices=[];
 /* ---------- bridge to the plugin: the sound is made by the plugin, this page is only the screen ---------- */
 const JB = (window.__JUCE__ && window.__JUCE__.backend) || null;
@@ -696,7 +756,7 @@ const kDep=knob($("kDepth"),{pid:"howDeep",min:0,max:1,val:0.85,log:false,fmt:v=
 }});
 
 /* ---------- undo / redo: every change you make, including Auto and knobs ---------- */
-const snap = () => JSON.stringify({events:S.events.map(e=>({b:e.b,len:e.len})), auto:S.auto, rate:S.rate, rateName:S.rateName, grid:S.grid, gridName:S.gridName, editGrid:S.editGrid, editName:S.editName, release:Math.round(S.release), relSync:S.relSync, depth:Math.round(S.depth*1000)/1000, soft:Math.round(S.soft*10000)/10000});
+const snap = () => JSON.stringify({events:S.events.map(e=>({b:e.b,len:e.len})), autos:S.autos.map(a=>({b:a.b,len:a.len,rate:a.rate})), blend:blendToText(S.blend), auto:S.auto, rate:S.rate, rateName:S.rateName, grid:S.grid, gridName:S.gridName, editGrid:S.editGrid, editName:S.editName, release:Math.round(S.release), relSync:S.relSync, depth:Math.round(S.depth*1000)/1000, soft:Math.round(S.soft*10000)/10000});
 let histCur=null; const undoStack=[], redoStack=[];
 let tapsSynced = !JB;   // don't send taps until the plugin has told us what it already has (else opening the window wiped them)
 function pushTaps(){
@@ -704,6 +764,16 @@ function pushTaps(){
   if(fromHost || !tapsSynced) return;
   const flat=[]; for(const e of S.events){ flat.push(e.b, e.len); }
   nat("setTaps", S.mode==="song"?1:0, flat);
+  pushLane();
+}
+let laneSent={autos:null, blend:null};
+function pushLane(){
+  AUTOS[S.mode]=S.autos; BLENDS[S.mode]=S.blend;
+  if(fromHost || !tapsSynced) return;
+  const fa=[]; for(const a of S.autos){ fa.push(a.b, a.len, a.rate); }
+  const ja=JSON.stringify(fa), tb=blendToText(S.blend), key=S.mode;
+  if(laneSent.autos!==key+ja){ laneSent.autos=key+ja; nat("setAutos", S.mode==="song"?1:0, fa); }
+  if(laneSent.blend!==key+tb){ laneSent.blend=key+tb; nat("setBlend", S.mode==="song"?1:0, tb); }
 }
 function commit(){
   pushTaps();
@@ -715,6 +785,7 @@ function commit(){
 function applySnap(str){
   const o=JSON.parse(str);
   S.events=o.events.map(e=>({b:e.b,len:e.len,loop:-1})); sel.clear(); hover=null;
+  S.autos=(o.autos||[]).map(a=>({b:a.b,len:a.len,rate:a.rate})); S.blend=blendFromText(o.blend); selAuto=null;
   S.auto=o.auto; S.rate=o.rate; S.rateName=o.rateName; S.grid=o.grid; S.gridName=o.gridName; S.editGrid=o.grid; S.editName=o.gridName;
   S.relSync=!!o.relSync; kRel.setValue(o.release); showRel(); kDep.setValue(o.depth); kSoft.setValue(o.soft*1000);
   resyncAuto(); pushTaps();
@@ -751,7 +822,7 @@ $("recIcon").onclick=toggleRec;
 $("play").onclick=()=>{ S.playing?stop():start(); };
 $("kick").onclick=e=>{ S.kick=!S.kick; e.currentTarget.classList.toggle("on",S.kick); e.currentTarget.setAttribute("aria-pressed",S.kick); };
 
-$("eraseIcon").onclick=()=>{ if(!S.events.length) return; S.events=[]; sel.clear(); commit(); };
+$("eraseIcon").onclick=()=>{ if(!S.events.length && !S.autos.length && !S.blend.size) return; S.events=[]; S.autos=[]; S.blend=new Map(); sel.clear(); selAuto=null; commit(); };
 
 $("bpm").onchange=e=>{
   const v=Math.min(180,Math.max(60,parseFloat(e.target.value)||120)); e.target.value=v;
@@ -842,16 +913,18 @@ tapBtn.addEventListener("keyup",e=>{ if(e.key===" "||e.key==="Enter"){ e.prevent
 const NOTE=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const noteName=n=>NOTE[n%12]+(Math.floor(n/12)-1);
 function learnLabel(){ return S.tapKey.label+(S.midiNote===null?"":" / "+noteName(S.midiNote)); }
-function setLearning(on){ learning=on; nat("learnMidi", on); $("learnBtn").classList.toggle("learning",on); $("learnVal").textContent= on? "Hit a key or pad…" : learnLabel(); }
+function setLearning(on){ learning=on; nat("learnMidi", on); if(typeof syncPageKeys==="function") syncPageKeys(); $("learnBtn").classList.toggle("learning",on); $("learnVal").textContent= on? "Hit a key or pad…" : learnLabel(); }
 $("learnBtn").onclick=()=>setLearning(!learning);
 
 window.addEventListener("keydown",e=>{
   if(learning){
     e.preventDefault();
-    if(e.key!=="Escape"){ const k=e.code==="Space"?"Space":(e.key.length===1?e.key.toUpperCase():e.key); S.tapKey={code:e.code,label:k}; nat("uiState","tapKeyCode",e.code); nat("uiState","tapKeyLabel",k); }
+    if(e.key!=="Escape"){ const k=e.code==="Space"?"Space":/^Key[A-Z]$/.test(e.code)?e.code.slice(3):/^Digit\d$/.test(e.code)?e.code.slice(5):(e.key.length===1?e.key.toUpperCase():e.key); S.tapKey={code:e.code,label:k}; nat("uiState","tapKeyCode",e.code); nat("uiState","tapKeyLabel",k); }
     setLearning(false); return;
   }
+  if(e.key==="Escape" && !smenu.hidden){ closeMenu(); return; }
   if(e.key==="Escape" && !pop.hidden){ closePop(); return; }
+  if((e.key==="Delete"||e.key==="Backspace") && selAuto && e.target.tagName!=="TEXTAREA" && e.target.tagName!=="INPUT"){ e.preventDefault(); S.autos=S.autos.filter(a=>a!==selAuto); selAuto=null; commit(); return; }
   if((e.key==="Delete"||e.key==="Backspace") && sel.size && e.target.tagName!=="TEXTAREA" && e.target.tagName!=="INPUT"){ e.preventDefault(); removeTaps([...sel]); commit(); return; }
   if((e.metaKey||e.ctrlKey) && (e.key==="z"||e.key==="Z"||e.key==="y")){
     if(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT") return;
@@ -900,6 +973,11 @@ function predictGain(out){
   const spans=[];
   for(const ev of S.events) spans.push([effBeat(ev), Math.max(effLen(ev)*sp, atkFor(0)*4), atkFor(0)]);
   if(S.auto){ for(let b=0;b<LOOP-1e-9;b+=S.rate){ if(!insideTap(b)) spans.push([b, Math.max(atkFor(S.rate)*4, S.rate*sp*0.5), atkFor(S.rate)]); } }
+  // recorded Auto stretches (each at its own rate), and the one being recorded right now
+  const regs = S.auto ? [] : S.autos.slice();
+  if(!S.auto && HOST.pend && HOST.pend.mode===S.mode) regs.push(HOST.pend);
+  for(const r of regs){ const rt=(RATES[r.rate]||RATES[1])[1]; const end=r.b+r.len;
+    for(let b=Math.ceil(r.b/rt-1e-9)*rt; b<end-1e-9 && spans.length<6000; b+=rt){ const bb=S.mode==="song"? b : ((b%LOOP)+LOOP)%LOOP; if(bb<LOOP && !insideTap(bb)) spans.push([bb, Math.max(atkFor(rt)*4, rt*sp*0.5), atkFor(rt)]); } }
   const relL=relMs()/1000, binSec=LOOP/BINS*sp, tailSec=S.relSync? relL : tauR*5;
   for(const [s,holdSec,atk] of spans){
     const b0=Math.floor(s/LOOP*BINS), n=Math.ceil((holdSec+tailSec)/binSec);
@@ -917,13 +995,39 @@ const LV={s:0,l:16};   // visible window of the loop, in beats
 function laneGeom(){ const w=cvTl.clientWidth; return {w, pad:10, X:b=>10+(w-20)*((b-LV.s)/LV.l)}; }
 function clampView(){ LV.l=Math.min(LOOP,Math.max(0.5,LV.l)); LV.s=Math.min(LOOP-LV.l,Math.max(0,LV.s)); }
 function zoomAt(factor, beat){ const nl=Math.min(LOOP,Math.max(0.5,LV.l/factor)); const f=(beat-LV.s)/LV.l; LV.s=beat-f*nl; LV.l=nl; clampView(); }
+// The lane's rows, top to bottom: bar numbers · Speed blender line · taps (handles) + the track · Auto tabs.
+function laneZones(h){ return { blTop:16, blBot:38, blMid:27, tapY:42, autoTop:h-21, autoBot:h-5 }; }
+// An Auto stretch on screen: one piece, or two when a Pattern stretch runs past the loop end.
+function autoPieces(a){
+  const {X}=laneGeom(), out=[];
+  if(S.mode==="song" || a.b+a.len<=LOOP+1e-9){ out.push([X(a.b), X(a.b+a.len)]); }
+  else { out.push([X(a.b), X(LOOP)]); out.push([X(0), X(a.b+a.len-LOOP)]); }
+  return out;
+}
+function drawBlendBand(g2, w, Z, X){
+  const show = S.blend.size || blendHover || laneEdit && laneEdit.kind==="blend";
+  if(!show) return;
+  const half=(Z.blBot-Z.blTop)/2;
+  g2.fillStyle= blendHover||laneEdit? "rgba(17,17,17,.045)" : "rgba(17,17,17,.025)"; g2.fillRect(10,Z.blTop,w-20,Z.blBot-Z.blTop);
+  g2.setLineDash([3,4]); g2.strokeStyle="rgba(17,17,17,.22)"; g2.lineWidth=1; g2.beginPath(); g2.moveTo(10,Z.blMid+.5); g2.lineTo(w-10,Z.blMid+.5); g2.stroke(); g2.setLineDash([]);
+  g2.fillStyle=C.soft; g2.font="9px 'Space Mono', monospace"; g2.fillText("BLENDER", w-62, Z.blTop+9);
+  const i0=Math.max(0,Math.floor(LV.s*BL_STEPS)), i1=Math.ceil((LV.s+LV.l)*BL_STEPS);
+  g2.strokeStyle= selBlend? C.pink : C.ink; g2.lineWidth=2.5; g2.lineJoin="round"; g2.beginPath(); let pen=false;
+  for(let i=i0;i<=i1;i++){
+    const v=S.blend.get(i);
+    if(v===undefined){ pen=false; continue; }
+    const x=X(i/BL_STEPS), y=Z.blMid-v*half;
+    if(!pen){ g2.moveTo(x,y); pen=true; } else g2.lineTo(x,y);
+  }
+  g2.stroke();
+}
 function drawLane(){
   const g2=cvTl.getContext("2d");
   const dpr=(window.devicePixelRatio||1)*(typeof VIEW!=="undefined"?VIEW.s:1), w=cvTl.clientWidth, h=cvTl.clientHeight;
   if(!w) return;
   if(cvTl.width!==Math.round(w*dpr)||cvTl.height!==Math.round(h*dpr)){ cvTl.width=Math.round(w*dpr); cvTl.height=Math.round(h*dpr); }
   g2.setTransform(dpr,0,0,dpr,0,0); g2.clearRect(0,0,w,h);
-  const {X}=laneGeom(), mid=h/2+14, amp=h/2-30;
+  const {X}=laneGeom(), Z=laneZones(h), mid=(Z.tapY+16+Z.autoTop-4)/2, amp=(Z.autoTop-4-(Z.tapY+16))/2;
   // grid
   let step=S.editGrid||S.grid||0.25; const pxPer=(w-20)/LV.l;
   while(step*pxPer<6) step*=2;
@@ -935,6 +1039,24 @@ function drawLane(){
     const bar=Math.abs(b/BPB-Math.round(b/BPB))<1e-6, x=Math.round(X(b))+.5;
     g2.strokeStyle= bar? "rgba(17,17,17,.3)" : "rgba(17,17,17,.13)"; g2.beginPath(); g2.moveTo(x,bar?6:14); g2.lineTo(x,h-6); g2.stroke();
     if(b<LOOP && (bar || pxPer>40)){ g2.fillStyle=C.soft; g2.font="10px 'Space Mono', monospace"; g2.fillText(bar? String(Math.round(b/BPB)+1+BAR0) : `${Math.floor(b/BPB)+1+BAR0}.${Math.round(b%BPB)+1}`, x+4, 15); }
+  }
+  // recorded Auto stretches: a hatched band behind the track + a tab along the bottom (drag it, stretch it, pick its rate)
+  const regsDraw=S.autos.map(a=>({a, pend:false}));
+  if(HOST.pend && HOST.pend.mode===S.mode) regsDraw.push({a:HOST.pend, pend:true});
+  for(const {a,pend} of regsDraw){
+    for(const [x0,x1] of autoPieces(a)){
+      const xa=Math.max(10,x0), xe=Math.min(w-10,x1); if(xe<=xa) continue;
+      const on = a===selAuto || (autoHover && autoHover.a===a);
+      g2.save(); g2.beginPath(); g2.rect(xa,Z.tapY,xe-xa,Z.autoBot-Z.tapY); g2.clip();
+      g2.fillStyle= pend? "rgba(224,49,63,.07)" : "rgba(255,79,154,.07)"; g2.fillRect(xa,Z.tapY,xe-xa,Z.autoBot-Z.tapY);
+      g2.strokeStyle= pend? "rgba(224,49,63,.35)" : "rgba(255,79,154,.38)"; g2.lineWidth=3;
+      for(let k=xa-(Z.autoBot-Z.tapY); k<xe; k+=10){ g2.beginPath(); g2.moveTo(k,Z.autoBot); g2.lineTo(k+(Z.autoBot-Z.tapY),Z.tapY); g2.stroke(); }
+      g2.restore();
+      g2.fillStyle= pend? C.rec : on? C.ink : C.pink; g2.fillRect(xa,Z.autoTop,xe-xa,Z.autoBot-Z.autoTop);
+      if(x0>=10){ g2.fillStyle= on? C.pink : C.ink; g2.fillRect(xa,Z.tapY,3,Z.autoBot-Z.tapY); }
+      if(x1<=w-10){ g2.fillStyle= on? C.pink : C.ink; g2.fillRect(xe-3,Z.tapY,3,Z.autoBot-Z.tapY); }
+      if(xe-xa>34){ g2.fillStyle="#fff"; g2.font="bold 10px 'Space Mono', monospace"; g2.fillText((xe-xa>80? "AUTO · ":"")+(RATES[a.rate]||RATES[1])[0]+(pend?" ●":" ▾"), xa+6, Z.autoBot-4); }
+    }
   }
   // the track: measured loudness where we've heard it, a calm placeholder where we haven't
   predictGain(gainArr);
@@ -948,14 +1070,17 @@ function drawLane(){
   for(const ev of S.events){
     const {x,bw}=tapBox(ev), active = sel.has(ev) || (hover&&hover.ev===ev) || (pen&&pen.ev===ev);
     const wv=Math.min(bw,w-10-x);
-    if(active){ g2.fillStyle="rgba(255,79,154,.16)"; g2.fillRect(x,22,wv,h-28); g2.strokeStyle=C.pink; g2.lineWidth=1.5; g2.strokeRect(x+.5,22.5,wv-1,h-29); }
+    const ty=Z.tapY, th=Z.autoTop-4-ty;
+    if(active){ g2.fillStyle="rgba(255,79,154,.16)"; g2.fillRect(x,ty,wv,th); g2.strokeStyle=C.pink; g2.lineWidth=1.5; g2.strokeRect(x+.5,ty+.5,wv-1,th-1); }
     g2.fillStyle= active? C.ink : C.pink; g2.strokeStyle=C.ink; g2.lineWidth=2;
-    g2.beginPath(); if(g2.roundRect) g2.roundRect(x,22,wv,14,7); else g2.rect(x,22,wv,14); g2.fill(); g2.stroke();
-    if(wv>18){ g2.strokeStyle= active? C.pink : C.ink; g2.lineWidth=1.5; for(let k=-1;k<=1;k++){ const gx=x+wv/2+k*4; g2.beginPath(); g2.moveTo(gx,26); g2.lineTo(gx,32); g2.stroke(); } }
+    g2.beginPath(); if(g2.roundRect) g2.roundRect(x,ty,wv,14,7); else g2.rect(x,ty,wv,14); g2.fill(); g2.stroke();
+    if(wv>18){ g2.strokeStyle= active? C.pink : C.ink; g2.lineWidth=1.5; for(let k=-1;k<=1;k++){ const gx=x+wv/2+k*4; g2.beginPath(); g2.moveTo(gx,ty+4); g2.lineTo(gx,ty+10); g2.stroke(); } }
     const showEdge = tool==="sel" && ((hover&&hover.ev===ev&&hover.mode==="len") || (drag&&drag.mode==="len"&&sel.has(ev)));
-    if(tool==="erase" && hover&&hover.ev===ev){ g2.fillStyle="rgba(224,49,63,.18)"; g2.fillRect(x,22,wv,h-28); }
-    if(showEdge){ const ex=x+wv; g2.fillStyle=C.ink; g2.fillRect(ex-2,22,4,h-28); g2.beginPath(); g2.arc(ex,h/2+10,7,0,Math.PI*2); g2.fillStyle=C.pink; g2.fill(); g2.lineWidth=2; g2.strokeStyle=C.ink; g2.stroke(); }
+    if(tool==="erase" && hover&&hover.ev===ev){ g2.fillStyle="rgba(224,49,63,.18)"; g2.fillRect(x,ty,wv,th); }
+    if(showEdge){ const ex=x+wv; g2.fillStyle=C.ink; g2.fillRect(ex-2,ty,4,th); g2.beginPath(); g2.arc(ex,ty+th/2,7,0,Math.PI*2); g2.fillStyle=C.pink; g2.fill(); g2.lineWidth=2; g2.strokeStyle=C.ink; g2.stroke(); }
   }
+  // the Speed blender's recorded moves: a line along the top (centre = no push)
+  drawBlendBand(g2, w, Z, X);
   if(marquee){ const lo=Math.min(marquee.x0,marquee.x1), hi=Math.max(marquee.x0,marquee.x1); g2.fillStyle="rgba(255,79,154,.12)"; g2.fillRect(lo,4,hi-lo,h-8); g2.setLineDash([5,4]); g2.strokeStyle=C.ink; g2.lineWidth=1.5; g2.strokeRect(lo+.5,4.5,hi-lo,h-9); g2.setLineDash([]); }
   // playhead
   if(HOST.playing){
@@ -963,7 +1088,7 @@ function drawLane(){
     const xv=X(S.mode==="song"? b : (((b-(HOST.poff||0))%LOOP)+LOOP)%LOOP);
     if(b>=0 && xv>=0 && xv<=w){ const x=xv; g2.strokeStyle=S.rec?C.rec:C.ink; g2.lineWidth=2; g2.beginPath(); g2.moveTo(x,4); g2.lineTo(x,h-4); g2.stroke(); g2.fillStyle=S.rec?C.rec:C.pink; g2.beginPath(); g2.arc(x,6,4,0,Math.PI*2); g2.fill(); }
   }
-  if(!S.events.length && !S.auto){ g2.fillStyle=C.soft; g2.font="11px 'Space Mono', monospace"; g2.textAlign="center"; g2.fillText(S.rec? (HOST.playing? "Recording: tap the spoon" : "Press play in your DAW, then tap") : "No taps yet. Hit \u25CF, play your DAW and tap, or double-click here", w/2, h-12); g2.textAlign="start"; }
+  if(!S.events.length && !S.auto && !S.autos.length && !S.blend.size){ g2.fillStyle=C.soft; g2.font="11px 'Space Mono', monospace"; g2.textAlign="center"; g2.fillText(S.rec? (HOST.playing? "Recording: tap the spoon" : "Press play in your DAW, then tap") : "No taps yet. Hit \u25CF, play your DAW and tap, or double-click here", w/2, Z.autoTop-8); g2.textAlign="start"; }
 }
 
 /* ---------- editing taps in the lane: whole-height grab zones, wide stretch edge ---------- */
@@ -991,6 +1116,109 @@ let drag=null, hover=null, marquee=null, pen=null, erasing=null;
 const lanePos = e => { const r=cvTl.getBoundingClientRect(); return [(e.clientX-r.left)*cvTl.clientWidth/r.width, (e.clientY-r.top)*cvTl.clientHeight/r.height]; };
 const snapB = b => S.editGrid? Math.floor(b/S.editGrid)*S.editGrid : b;
 const snapL = l => S.editGrid? Math.max(S.editGrid, Math.round(l/S.editGrid)*S.editGrid) : Math.max(0.02,l);
+
+/* ---------- the lane's other rows: Auto stretches (bottom tabs) and the Speed blender line (top) ---------- */
+let selAuto=null, autoHover=null, blendHover=false, selBlend=false, laneEdit=null;
+const laneZone = py => { const Z=laneZones(cvTl.clientHeight); return py<Z.blBot+2? "blend" : py>=Z.autoTop-2? "auto" : "taps"; };
+function autoAt(px){
+  for(const a of [...S.autos].reverse()) for(const [x0,x1] of autoPieces(a))
+    if(px>=x0-4 && px<=x1+4) return { a, x0, x1, mode: Math.abs(px-x0)<=8? "start" : Math.abs(px-x1)<=8? "end" : "move" };
+  return null;
+}
+const curRateIdx = () => RATE_IDX(S.rateName);
+const blendVal = py => { const Z=laneZones(cvTl.clientHeight); return Math.max(-1,Math.min(1,(Z.blMid-py)/((Z.blBot-Z.blTop)/2))); };
+function blendPaint(b0,v0,b1,v1){
+  let i0=Math.round(b0*BL_STEPS), i1=Math.round(b1*BL_STEPS);
+  if(i0>i1){ [i0,i1]=[i1,i0]; [v0,v1]=[v1,v0]; }
+  for(let i=i0;i<=i1;i++){
+    if(i<0) continue; if(S.mode!=="song" && i>=LOOP*BL_STEPS) break;
+    const t= i1===i0? 1 : (i-i0)/(i1-i0); let v=v0+(v1-v0)*t; if(Math.abs(v)<0.04) v=0;
+    S.blend.set(i, Math.round(v*1000)/1000);
+  }
+}
+function blendErase(b0,b1){ const i0=Math.floor(Math.min(b0,b1)*BL_STEPS), i1=Math.ceil(Math.max(b0,b1)*BL_STEPS); for(let i=i0;i<=i1;i++) S.blend.delete(i); }
+function blendRunAt(b){ const k=Math.round(b*BL_STEPS); let a=k; if(!S.blend.has(a)){ if(S.blend.has(a-1)) a--; else if(S.blend.has(a+1)) a++; else return null; } let s0=a,e0=a; while(S.blend.has(s0-1)) s0--; while(S.blend.has(e0+1)) e0++; return [s0,e0]; }
+// An edited or new stretch wins over what it covers (like recording over it).
+function tidyAutos(a){
+  const out=[], A=a.b, B=a.b+a.len;
+  for(const o of S.autos){ if(o===a) continue; const oa=o.b, ob=o.b+o.len;
+    if(ob<=A||oa>=B){ out.push(o); continue; }
+    if(oa>=A&&ob<=B) continue;
+    if(oa<A&&ob>B){ out.push({b:oa,len:A-oa,rate:o.rate}); out.push({b:B,len:ob-B,rate:o.rate}); continue; }
+    if(oa<A) out.push({b:oa,len:A-oa,rate:o.rate}); else out.push({b:B,len:ob-B,rate:o.rate});
+  }
+  out.push(a); out.sort((x,y)=>x.b-y.b); S.autos=out;
+}
+const rateMenu=document.createElement("div"); rateMenu.className="ratemenu"; rateMenu.hidden=true; rateMenu.setAttribute("role","menu");
+cvTl.parentElement.appendChild(rateMenu);
+function openRateMenu(a){
+  rateMenu.innerHTML=RATES.map((r,i)=>`<button type="button" data-r="${i}" class="${i===a.rate?'on':''}">${r[0]}</button>`).join("");
+  rateMenu.hidden=false; rateMenu._a=a;
+  const x0=autoPieces(a)[0][0], Z=laneZones(cvTl.clientHeight);
+  rateMenu.style.left=Math.max(4, Math.min(cvTl.clientWidth-rateMenu.offsetWidth-4, x0))+"px";
+  rateMenu.style.top=(cvTl.offsetTop+Z.autoTop-rateMenu.offsetHeight-6)+"px";
+}
+function closeRateMenu(){ rateMenu.hidden=true; }
+rateMenu.addEventListener("click",e=>{ const b=e.target.closest("[data-r]"); if(!b) return; e.stopPropagation(); if(rateMenu._a){ rateMenu._a.rate=+b.dataset.r; } closeRateMenu(); commit(); });
+document.addEventListener("pointerdown",e=>{ if(!rateMenu.hidden && !rateMenu.contains(e.target)) closeRateMenu(); });
+function laneEditMove(px,py){
+  const E=laneEdit, b=laneBeat(px);
+  if(E.kind==="blend"){ if(E.erase) blendErase(E.lb,b); else { const v=blendVal(py); blendPaint(E.lb,E.lv,b,v); E.lv=v; } E.lb=b; return; }
+  if(!E.moved && Math.abs(px-E.px0)<3) return;
+  E.moved=true;
+  const db=b-laneBeat(E.px0), g=S.editGrid, sn=x=>g? Math.round(x/g)*g : x, minL=g||0.05, a=E.a, song=S.mode==="song";
+  if(E.mode==="move"){ const nb=sn(E.b0+db); a.b= song? Math.max(0,nb) : ((nb%LOOP)+LOOP)%LOOP; }
+  else if(E.mode==="end"){ a.len=Math.max(minL, sn(E.b0+E.len0+db)-E.b0); if(!song) a.len=Math.min(a.len,LOOP); }
+  else if(E.mode==="start"){ const end=E.b0+E.len0; let nb=Math.min(end-minL, sn(E.b0+db)); if(song) nb=Math.max(0,nb); a.len=end-nb; a.b= song? nb : ((nb%LOOP)+LOOP)%LOOP; }
+  else if(E.mode==="new"){ const e1=Math.max(E.b0+minL, g? Math.ceil(b/g)*g : b); a.len=Math.min(e1-E.b0, song? 1e9 : LOOP); }
+}
+cvTl.addEventListener("pointermove",e=>{
+  const [px,py]=lanePos(e);
+  if(laneEdit){ e.stopImmediatePropagation(); laneEditMove(px,py); return; }
+  if(drag||marquee||pen||erasing) return;
+  const z=laneZone(py);
+  blendHover = z==="blend"; autoHover = z==="auto"? autoAt(px) : null;
+  if(z==="taps") return;
+  e.stopImmediatePropagation(); hover=null;
+  cvTl.style.cursor = z==="blend"? (tool==="erase"? "pointer" : "crosshair") : autoHover? (tool==="erase"? "pointer" : autoHover.mode==="move"? "grab" : "ew-resize") : (tool==="erase"? "default" : "copy");
+});
+cvTl.addEventListener("pointerleave",()=>{ if(!laneEdit){ blendHover=false; autoHover=null; } });
+cvTl.addEventListener("pointerdown",e=>{
+  const [px,py]=lanePos(e), z=laneZone(py);
+  if(z==="taps"){ selAuto=null; selBlend=false; return; }
+  e.stopImmediatePropagation(); cvTl.setPointerCapture(e.pointerId); cvTl.focus({preventScroll:true}); closeRateMenu(); sel.clear();
+  const b=laneBeat(px);
+  if(z==="blend"){
+    selAuto=null;
+    if(tool==="erase"){ laneEdit={kind:"blend", erase:true, lb:b}; blendErase(b,b); }
+    else { const v=blendVal(py); laneEdit={kind:"blend", lb:b, lv:v}; blendPaint(b,v,b,v); }
+    return;
+  }
+  const hit=autoAt(px);
+  if(tool==="erase"){ if(hit){ S.autos=S.autos.filter(a=>a!==hit.a); selAuto=null; commit(); } return; }
+  if(hit){ selAuto=hit.a; laneEdit={kind:"auto", mode:hit.mode, a:hit.a, b0:hit.a.b, len0:hit.a.len, px0:px, moved:false, label: hit.mode==="move" && px<hit.x0+80}; return; }
+  selAuto=null;
+  const sb=snapB(b); if(sb<0 || (S.mode!=="song" && sb>=LOOP)) return;
+  const a={b:sb, len:S.editGrid||0.25, rate:curRateIdx()}; S.autos.push(a); selAuto=a;
+  laneEdit={kind:"auto", mode:"new", a, b0:sb, px0:px, moved:true};
+});
+function laneEditEnd(e){
+  const E=laneEdit; if(!E) return;
+  e.stopImmediatePropagation(); laneEdit=null;
+  if(E.kind==="auto"){
+    if(E.label && !E.moved){ openRateMenu(E.a); return; }
+    if(E.moved){ tidyAutos(E.a); commit(); }
+    return;
+  }
+  commit();
+}
+cvTl.addEventListener("pointerup",laneEditEnd);
+cvTl.addEventListener("pointercancel",laneEditEnd);
+cvTl.addEventListener("dblclick",e=>{
+  const [px,py]=lanePos(e), z=laneZone(py); if(z==="taps") return;
+  e.stopImmediatePropagation();
+  if(z==="blend"){ const run=blendRunAt(laneBeat(px)); if(run){ for(let i=run[0];i<=run[1];i++) S.blend.delete(i); commit(); } }
+});
 
 cvTl.addEventListener("pointermove",e=>{
   const [px]=lanePos(e);
@@ -1165,6 +1393,12 @@ function jellyKick(){
   const pos=(p*100/7).toFixed(4)+"% 0";
   $("dzBase").style.backgroundPosition=pos; $("dzTint").style.webkitMaskPosition=pos; $("dzTint").style.maskPosition=pos;
 }
+let cPose=0;
+function cornerKick(){
+  let p; do{ p=Math.floor(Math.random()*8); }while(p===cPose); cPose=p;
+  const pos=(p*100/7).toFixed(4)+"% 0";
+  $("cdBase").style.backgroundPosition=pos; $("cdTint").style.webkitMaskPosition=pos; $("cdTint").style.maskPosition=pos;
+}
 function jellyStep(dt, now){
   if(isOpen()){                       // back to the plugin's own pink when the controls are open
     JC.e=0; let d=((333-JC.hue+540)%360)-180; if(Math.abs(d)<0.3) d=0; JC.hue+=d*Math.min(1,dt*3);
@@ -1193,7 +1427,7 @@ function updatePudding(red, now){
   const dt=Math.min(0.05,(now-tPrev)/1000)||0.016; tPrev=now;
   const vel=(red-pPrev)/dt;
   jig=Math.max(jig*Math.exp(-dt*5), Math.min(1, Math.abs(vel)/18));
-  if(red-pPrev>0.015 && red>0.2 && now-lastSplash>150){ lastSplash=now; splash(red); if(!isOpen()) jellyKick(); }
+  if(red-pPrev>0.015 && red>0.2 && now-lastSplash>150){ lastSplash=now; splash(red); if(!isOpen()) jellyKick(); else cornerKick(); }
   pPrev=red;
   const t=now/1000, ys=[];
   for(let x=0;x<=340;x+=6){
@@ -1213,7 +1447,7 @@ function updatePudding(red, now){
 
 function updateLoop(){
   let L;
-  if(S.mode==="song"){ let end=HOST.ppq||0; for(const e of S.events) end=Math.max(end, e.b+e.len); L=Math.max(32, Math.ceil((end+16)/16)*16); }
+  if(S.mode==="song"){ let end=HOST.ppq||0; for(const e of S.events) end=Math.max(end, e.b+e.len); for(const a of S.autos) end=Math.max(end, a.b+a.len); for(const k of S.blend.keys()) end=Math.max(end, k/BL_STEPS); L=Math.max(32, Math.ceil((end+16)/16)*16); }
   else L=HOST.loop||16;
   if(Math.abs(L-LOOP)>1e-6){ const grew=L>LOOP; LOOP=L; if(S.mode!=="song"||!grew){ pre.fill(0); preSeen.fill(0); } clampView(); zoomUI(); }
   // Song: the view follows the playhead
@@ -1225,7 +1459,7 @@ let frameT=performance.now();
 function frame(){ const fnow=performance.now(), fdt=Math.min(0.05,(fnow-frameT)/1000); frameT=fnow; jellyStep(fdt,fnow); updateMeter(); if(isOpen()){ spinWhisk(performance.now()); measure(); updateLoop(); drawLane(); updateSelbar(); const zo=document.querySelector(".zoomov"); zo.style.top=(cvTl.offsetTop+cvTl.clientHeight-zo.offsetHeight-8)+"px"; } requestAnimationFrame(frame); }
 /* ---------- Pattern / Song ---------- */
 function setMode(m, quiet){
-  if(m!==S.mode){ TAPS[S.mode]=S.events; S.mode=m; S.events=TAPS[m]; }
+  if(m!==S.mode){ TAPS[S.mode]=S.events; AUTOS[S.mode]=S.autos; BLENDS[S.mode]=S.blend; S.mode=m; S.events=TAPS[m]; S.autos=AUTOS[m]; S.blend=BLENDS[m]; selAuto=null; }
   $("modeSw").querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.m===m));
   sel.clear(); hover=null; pre.fill(0); preSeen.fill(0);
   updateLoop(); LV.s=0; LV.l=Math.min(LOOP,16); clampView(); zoomUI();
@@ -1251,9 +1485,75 @@ function placeHome(){
 /* ---------- window size: the plugin window is exactly the size of the screen ---------- */
 const VIEW={s:1};
 // The window can be made bigger/smaller from its corner: the plugin tells us the zoom.
-function setScale(sc){ VIEW.s=sc||1; document.querySelector(".wrap").style.transform = Math.abs(VIEW.s-1)>0.001 ? `scale(${VIEW.s})` : ""; closePop(); }
+function setScale(sc,mx){ if(mx>0) VIEW.max=mx; VIEW.s=sc||1; document.querySelector(".wrap").style.transform = Math.abs(VIEW.s-1)>0.001 ? `scale(${VIEW.s})` : ""; closePop(); }
 function reportSize(){ const p=$("plugin"); nat("resize", Math.ceil(p.offsetWidth), Math.ceil(p.offsetHeight)); }
 new ResizeObserver(reportSize).observe($("plugin"));
+
+/* ---------- the settings menu (top-right corner) ---------- */
+const IN_PLUGIN = !!JB && !/web/.test(String(INIT.version||""));
+const SIZES=[0.6,0.8,1,1.2,1.5,2];
+const smenu=$("smenu"), ssub=$("ssub"), menuBtn=$("menuBtn");
+if(!IN_PLUGIN) smenu.querySelectorAll("[data-plugin]").forEach(n=>n.remove());
+if(!(IN_PLUGIN && INIT.licensing && String(INIT.licensing)!=="false")) smenu.querySelectorAll("[data-lic]").forEach(n=>n.remove());
+function placeMenu(){
+  const k=VIEW.s||1, wr=document.querySelector(".wrap").getBoundingClientRect(), br=menuBtn.getBoundingClientRect();
+  smenu.style.top=((br.bottom-wr.top)/k+8)+"px";
+  smenu.style.right=((wr.right-br.right)/k)+"px";
+}
+function fillMenu(){
+  const pct=Math.round((VIEW.s||1)*100)+"%";
+  if($("miSizeVal")) $("miSizeVal").textContent=pct;
+  $("miKeyVal").textContent=S.tapKey.label;
+  $("miVer").textContent=$("ver").textContent;
+  const mx=VIEW.max||99;
+  ssub.innerHTML=SIZES.map(z=>{ const big=z>mx+0.005, cls=[Math.abs(z-(VIEW.s||1))<0.01?"sel":"", big?"off":""].join(" ").trim();
+    return `<div data-z="${z}" class="${cls}"${big?' title="Too big for this screen"':""}>${Math.round(z*100)}%${big?'<small>too big for this screen</small>':""}</div>`; }).join("");
+}
+function openMenu(){ fillMenu(); smenu.hidden=false; ssub.hidden=true; menuBtn.setAttribute("aria-expanded","true"); placeMenu(); }
+function closeMenu(){ smenu.hidden=true; ssub.hidden=true; menuBtn.setAttribute("aria-expanded","false"); }
+menuBtn.onclick=e=>{ e.stopPropagation(); menuBtn.blur(); smenu.hidden? openMenu() : closeMenu(); };
+/* Menu: "Update available" when a newer version is out (the plugin checks our site once a day) */
+const UPD={url:""};
+function showUpdate(e){
+  if(!e || !e.version || !e.url) return;
+  UPD.url=e.url; $("miUpdVal").textContent="v"+e.version; $("miUpd").hidden=false;
+  $("menuBtn").classList.add("has-upd"); $("menuBtn").title="Settings · update available";
+}
+/* The logo sits centred over the spoon and the bowl: MANYUKO itself on the centre line, the pink dot hanging after it */
+function placeBrand(){
+  const br=$("brand"), col=document.querySelector(".spooncol"), word=$("mkWord"); if(!br||!col||!word) return;
+  br.style.marginLeft="0px";
+  const plug=$("plugin"), bR=br.getBoundingClientRect(), sc=bR.width/(br.offsetWidth||1)||1;
+  const rg=document.createRange(); rg.setStart(word.firstChild,0); rg.setEnd(word.firstChild,word.firstChild.length);
+  const w=rg.getBoundingClientRect();
+  let colL=0, el=col; while(el && el!==plug){ colL+=el.offsetLeft; el=el.offsetParent; }
+  let brL=0; el=br; while(el && el!==plug){ brL+=el.offsetLeft; el=el.offsetParent; }
+  const wordMid=brL+((w.left-bR.left)+w.width/2)/sc, colMid=colL+col.offsetWidth/2;
+  br.style.marginLeft=Math.round((colMid-wordMid)*10)/10+"px";
+}
+placeBrand(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeBrand);
+document.querySelector(".wrap").appendChild(smenu);
+smenu.addEventListener("click",e=>{
+  e.stopPropagation();
+  const z=e.target.closest("[data-z]");
+  if(z){ if(z.classList.contains("off")) return; const v=Number(z.dataset.z); closeMenu(); nat("setScale", v); return; }
+  const it=e.target.closest(".it"); if(!it) return;
+  if(it.id==="miSize"){ ssub.hidden=!ssub.hidden; ssub.style.top=(it.offsetTop-6)+"px"; return; }
+  if(it.id==="miKey"){ closeMenu(); setLearning(true); return; }
+  if(it.id==="miLic"){ closeMenu(); nat("showLicense"); return; }
+  if(it.id==="miUpd"){ closeMenu(); if(UPD.url) nat("openUrl", UPD.url); return; }
+  if(it.id==="miHelp"){ closeMenu(); if(IN_PLUGIN) nat("openUrl","https://manyuko.com/#how-h"); else window.open("https://manyuko.com/#how-h","_blank"); return; }
+});
+document.addEventListener("click",e=>{ if(!smenu.hidden && !smenu.contains(e.target)) closeMenu(); });
+
+/* keys: the plugin passes everything except the tap key on to the DAW.
+   While we're learning a key or typing in a box, the page needs every key. */
+let pageKeysOn=false;
+function syncPageKeys(){ const want = learning || (document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)); if(want!==pageKeysOn){ pageKeysOn=want; nat("pageKeys", want); } }
+document.addEventListener("focusin", syncPageKeys);
+document.addEventListener("focusout", ()=>setTimeout(syncPageKeys,0));
+// after a click on a button, give the focus back so Space doesn't "press" it again
+document.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b && b.id!=="learnBtn") setTimeout(()=>b.blur(),0); });
 
 /* ---------- from the plugin: settings (also DAW automation), the live volume, the tempo ---------- */
 function applyHost(p){
@@ -1274,19 +1574,34 @@ function applyHost(p){
 }
 if(JB){
   JB.addEventListener("params", p=>{ applyHost(p); histCur=null; commit(); });
-  JB.addEventListener("tick", t=>{ HOST.gain=t.g; HOST.bpm=t.bpm; S.bpm=t.bpm; HOST.playing=!!t.playing; HOST.ppq=t.ppq||0; HOST.level=t.level||0; HOST.loop=t.loop||16; HOST.poff=t.poff||0;
+  JB.addEventListener("tick", t=>{ HOST.gain=t.g; HOST.bpm=t.bpm; S.bpm=t.bpm; HOST.playing=!!t.playing; HOST.ppq=t.ppq||0; HOST.level=t.level||0; HOST.loop=t.loop||16; HOST.poff=t.poff||0; HOST.pend = t.pendOn ? {b:t.pendStart, len:t.pendLen, rate:t.pendRate|0, mode:(t.pendMode?"song":"pattern")} : null;
     if(!!t.rec!==S.rec){ S.rec=!!t.rec; syncUI(); } });
   // Recording added or finished a tap (or a saved session was opened): show the plugin's taps.
   JB.addEventListener("taps", t=>{
     tapsSynced=true;
     TAPS.pattern=fromFlat(t.pattern); TAPS.song=fromFlat(t.song);
-    if(!drag && !pen && !marquee){ S.events=TAPS[S.mode]; sel.clear(); hover=null; }
+    if(t.autosPattern!==undefined){ AUTOS.pattern=autosFromFlat(t.autosPattern); AUTOS.song=autosFromFlat(t.autosSong); }
+    if(t.blendPattern!==undefined){ BLENDS.pattern=blendFromText(t.blendPattern); BLENDS.song=blendFromText(t.blendSong); }
+    laneSent={autos:null, blend:null};
+    if(!drag && !pen && !marquee && !laneEdit){ S.events=TAPS[S.mode]; S.autos=AUTOS[S.mode]; S.blend=BLENDS[S.mode]; sel.clear(); hover=null; selAuto=null; }
     fromHost=true; try{ commit(); } finally { fromHost=false; }
   });
   JB.addEventListener("midiLearned", m=>{ S.midiNote=m.note; setLearning(false); });
-  JB.addEventListener("scale", e=>setScale(e.s));
+  JB.addEventListener("scale", e=>setScale(e.s,e.max));
+  JB.addEventListener("update", e=>showUpdate(e));
+  // the tap key pressed while the plugin window has focus (caught by the plugin itself)
+  JB.addEventListener("keyTap", e=>{ tapHeld=!!e.down; $("spoonwrap").classList.toggle("down", !!e.down); });
 }
 if(INIT.version) $("ver").textContent="v"+INIT.version;
+// Tester build: say so, and when it has ended, say that too (the sound then passes through untouched).
+if(INIT.beta){
+  $("ver").textContent+=" · beta until "+INIT.beta; if($("miVer")) $("miVer").textContent=$("ver").textContent;
+  if(String(INIT.betaExpired)==="true"){
+    const d=document.createElement("div"); d.className="betaend";
+    d.innerHTML='<div><b>This beta has ended 🥄</b><p>Thanks for testing THE SPOON!<br>Ask Yonatan for the new version.</p></div>';
+    document.querySelector(".wrap").appendChild(d);
+  }
+}
 if(INIT.scale) setScale(Number(INIT.scale));
 // Ready to tap right away when the window opens.
 window.focus(); try{ $("tap").focus({preventScroll:true}); }catch(e){}
@@ -1301,6 +1616,6 @@ requestAnimationFrame(reportSize);
 requestAnimationFrame(frame);
 })();
 </script>
-<script src="party.js"></script>
+<script src="party.js?v=0572"></script>
 </body>
 </html>

@@ -11,12 +11,16 @@ try { saved = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { 
 const P = Object.assign({ howLong: 250, longUnit: 0, howDeep: 0.85, howSoft: 7, grid: 3, autoScoop: 0, autoRate: 1, speedBlender: 0, mode: 0, spoon: 0 }, saved.params || {});
 const UI = Object.assign({ tapKeyCode: "KeyT", tapKeyLabel: "T", drawerOpen: "1" }, saved.ui || {});
 const TAPS = { pattern: saved.pattern || [], song: saved.song || [] };
+const AUT = { pattern: saved.autosPattern || [], song: saved.autosSong || [] };      // flat [start, len, rate, ...]
+const BLD = { pattern: saved.blendPattern || "", song: saved.blendSong || "" };       // "step:v,v;" runs
+const blendMap = t => { const m = []; for (const run of String(t || "").split(";")) { const c = run.indexOf(":"); if (c < 0) continue; let k = parseInt(run.slice(0, c), 10); for (const v of run.slice(c + 1).split(",")) if (v !== "") m.push([k++, parseFloat(v)]); } return m; };
+const unflatA = f => { const o = []; for (let i = 0; i + 2 < f.length; i += 3) o.push({ start: f[i], len: f[i + 1], rate: f[i + 2] | 0 }); return o; };
 let poff = saved.poff || 0, midiNote = typeof saved.midiNote === "number" ? saved.midiNote : -1, learning = false;
 let saveTimer = 0;
 function persist() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
-    try { localStorage.setItem(LS, JSON.stringify({ params: P, ui: UI, pattern: TAPS.pattern, song: TAPS.song, poff, midiNote })); } catch (e) {}
+    try { localStorage.setItem(LS, JSON.stringify({ params: P, ui: UI, pattern: TAPS.pattern, song: TAPS.song, autosPattern: AUT.pattern, autosSong: AUT.song, blendPattern: BLD.pattern, blendSong: BLD.song, poff, midiNote })); } catch (e) {}
   }, 300);
 }
 
@@ -24,6 +28,7 @@ function persist() {
 const handlers = {};
 function emit(name, payload) { (handlers[name] || []).forEach(f => { try { f(payload); } catch (e) { console.error(e); } }); }
 const unflat = f => { const o = []; for (let i = 0; i + 1 < f.length; i += 2) o.push({ start: f[i], len: f[i + 1] }); return o; };
+const laneMsg = () => ({ pattern: TAPS.pattern, song: TAPS.song, autosPattern: AUT.pattern, autosSong: AUT.song, blendPattern: BLD.pattern, blendSong: BLD.song });
 const NATIVE = {
   setParam(id, v) { if (id in P) { P[id] = Number(v); post({ type: "param", id, v: Number(v) }); persist(); } },
   gesture() {},
@@ -32,16 +37,18 @@ const NATIVE = {
   learnMidi(on) { learning = !!on; if (on) ensureMidi(); },
   resize() {},
   setTaps(mode, flat) { const key = mode ? "song" : "pattern"; TAPS[key] = (flat || []).slice(); post({ type: "setTaps", mode: mode ? 1 : 0, taps: unflat(TAPS[key]) }); persist(); },
+  setAutos(mode, flat) { const key = mode ? "song" : "pattern"; AUT[key] = (flat || []).slice(); post({ type: "setAutos", mode: mode ? 1 : 0, autos: unflatA(AUT[key]) }); persist(); },
+  setBlend(mode, text) { const key = mode ? "song" : "pattern"; BLD[key] = String(text || ""); post({ type: "setBlend", mode: mode ? 1 : 0, blend: blendMap(BLD[key]) }); persist(); },
   rec(on) { T.rec = !!on; post({ type: "rec", on: T.rec }); },
   ready() {
     emit("params", Object.assign({}, P, { tapKeyCode: UI.tapKeyCode, tapKeyLabel: UI.tapKeyLabel, midiNote }));
-    emit("taps", { pattern: TAPS.pattern, song: TAPS.song });
+    emit("taps", laneMsg());
     fit();
     sendTick({ g: 1, ppq: 0, playing: false, level: 0, poff, rec: false });
   },
 };
 window.__JUCE__ = {
-  initialisationData: { version: "0.4.5 · web", drawerOpen: MOBILE ? "0" : UI.drawerOpen, scale: 1 },
+  initialisationData: { version: "0.5.7 · web", drawerOpen: "1", scale: 1 },
   backend: {
     addEventListener(name, f) { (handlers[name] = handlers[name] || []).push(f); return [name, f]; },
     removeEventListener() {},
@@ -57,7 +64,7 @@ window.__JUCE__ = {
 const T = { playing: false, everPlayed: false, rec: false, bpm: Number(saved.bpm) || 120, at: 0, ap: 0, nextBeat: 0, timer: 0, kick: saved.kick !== false, source: "pad" };
 let ctx = null, node = null, master, padBus, kickBus, pad = null, fileBuf = null, fileNode = null, pending = [];
 function post(m) { if (node) node.port.postMessage(m); else pending.push(m); }
-function sendTick(t) { emit("tick", { g: t.g, bpm: T.bpm, playing: t.playing, ppq: t.ppq, level: t.level, loop: 16, poff: t.poff, rec: t.rec }); }
+function sendTick(t) { const pd = t.pend; emit("tick", { g: t.g, bpm: T.bpm, playing: t.playing, ppq: t.ppq, level: t.level, loop: 16, poff: t.poff, rec: t.rec, pendOn: !!pd, pendStart: pd ? pd.start : 0, pendLen: pd ? pd.len : 0, pendRate: pd ? pd.rate : 1, pendMode: pd ? pd.mode : 0 }); }
 const ppqAt = t => T.ap + (t - T.at) * T.bpm / 60;
 const timeAt = b => T.at + (b - T.ap) * 60 / T.bpm;
 function transportMsg() { post({ type: "transport", tr: { playing: T.playing, at: T.at, ap: T.ap, bpm: T.bpm } }); }
@@ -85,12 +92,16 @@ function ensureAudio() {
       const m = e.data;
       if (m.type !== "tick") return;
       poff = m.poff;
-      if (m.taps) { TAPS.pattern = m.taps.pattern; TAPS.song = m.taps.song; emit("taps", m.taps); persist(); }
+      if (m.taps) { TAPS.pattern = m.taps.pattern; TAPS.song = m.taps.song; AUT.pattern = m.taps.autosPattern; AUT.song = m.taps.autosSong; BLD.pattern = m.taps.blendPattern; BLD.song = m.taps.blendSong; emit("taps", m.taps); persist(); }
       sendTick(m);
     };
     node.port.postMessage({ type: "params", p: P });
     node.port.postMessage({ type: "setTaps", mode: 0, taps: unflat(TAPS.pattern), poff });
     node.port.postMessage({ type: "setTaps", mode: 1, taps: unflat(TAPS.song) });
+    node.port.postMessage({ type: "setAutos", mode: 0, autos: unflatA(AUT.pattern) });
+    node.port.postMessage({ type: "setAutos", mode: 1, autos: unflatA(AUT.song) });
+    node.port.postMessage({ type: "setBlend", mode: 0, blend: blendMap(BLD.pattern) });
+    node.port.postMessage({ type: "setBlend", mode: 1, blend: blendMap(BLD.song) });
     pending.splice(0).forEach(m => node.port.postMessage(m));
     transportMsg();
   }).catch(err => { console.error(err); setStatus("Audio couldn't start in this browser. Try Chrome or Safari."); });
@@ -174,11 +185,11 @@ function onMidi(e) {
 function fit() {
   const bar = document.getElementById("wb-bar");
   if (MOBILE) {
-    // show just the jelly scene (spoon, bowl, dancer), as big as the phone allows
-    const s = Math.max(0.3, (window.innerWidth - 8) / 640);
+    // phone: the whole plugin screen, shrunk to the phone's width (a look + a taste; tap anywhere to dip)
+    const s = Math.max(0.2, (window.innerWidth - 8) / 980);
     emit("scale", { s });
     const wrap = document.querySelector(".wrap");
-    if (wrap) { wrap.style.marginLeft = (-262 * s) + "px"; wrap.style.marginTop = (-128 * s) + "px"; wrap.style.marginRight = "0"; wrap.style.marginBottom = (580 * s - 736 * s - 0) + "px"; }
+    if (wrap) { wrap.style.marginLeft = "4px"; wrap.style.marginTop = "0"; wrap.style.marginRight = (980 * s - 980) + "px"; wrap.style.marginBottom = (736 * s - 736) + "px"; }
     return;
   }
   const availW = window.innerWidth - 24, availH = window.innerHeight - (bar ? bar.offsetHeight : 0) - 28;
@@ -199,7 +210,7 @@ function syncBar() {
   document.getElementById("wb-kick").setAttribute("aria-pressed", T.kick);
   document.getElementById("wb-pad").classList.toggle("on", T.source === "pad");
   document.getElementById("wb-own").classList.toggle("on", T.source === "file");
-  if (MOBILE) setStatus(T.playing ? "Tap anywhere on the jelly." : "Press play, then tap the jelly. Silent mode on? Turn it off to hear it.");
+  if (MOBILE) setStatus(T.playing ? "Tap anywhere to dip the sound." : "Press play, then tap anywhere. Silent mode on? Turn it off to hear it.");
   else setStatus(T.playing ? "" : (T.everPlayed ? "" : "Press play (or just tap the spoon) and play your sidechain."));
 }
 document.addEventListener("DOMContentLoaded", () => {
